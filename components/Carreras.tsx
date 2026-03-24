@@ -1,0 +1,102 @@
+const imgImageContainer = "https://www.figma.com/api/mcp/asset/73fbe4d9-10b4-4376-b4b7-1b4a9bcdf0a7";
+const imgImageContainer1 = "https://www.figma.com/api/mcp/asset/4dbc5799-01ae-48e7-a469-8f499e6f8dd6";
+
+const carreras = [
+  {
+    title: "Desarrollo de Software y Negocios Digitales",
+    description: "Domina los lenguajes y frameworks más demandados del mercado.",
+    duration: "4 años y 4 meses",
+    rvoe: "RVOE 299, 339, 340, 341 y 300",
+    image: imgImageContainer,
+  },
+  {
+    title: "Marketing Digital, Comunicación y Diseño",
+    description: "Marketing basado en datos, automatización e inteligencia artificial.",
+    duration: "4 años y 4 meses",
+    rvoe: "RVOE ESY250004, ESY250005, ESY250006",
+    image: imgImageContainer1,
+  },
+];
+
+export default function Carreras() {
+  return (
+    <section className="px-6 py-6">
+      <div
+        className="max-w-[1320px] mx-auto rounded-[48px] p-10 flex flex-col gap-10 items-center"
+        style={{
+          background:
+            "linear-gradient(180.54deg, rgba(0,174,234,0.3) 23.18%, rgba(1,7,42,0.3) 99.11%), linear-gradient(90deg, #01072a 0%, #01072a 100%)",
+        }}
+      >
+        {/* Title block */}
+        <div className="flex flex-col gap-5 items-center text-center max-w-[874px]">
+          <span className="inline-flex bg-[#ffc000] text-[#212121] text-base px-4 py-2 rounded-full">
+            Nuestra oferta educativa
+          </span>
+          <h2 className="text-[clamp(40px,5vw,64px)] font-black leading-[1.1] text-white">
+            Elige tu camino profesional
+          </h2>
+          <p className="text-xl text-white leading-relaxed">
+            Dos carreras diseñadas para los perfiles tech más demandados del mercado.
+          </p>
+        </div>
+
+        {/* Career cards */}
+        <div className="flex gap-5 w-full flex-wrap">
+          {carreras.map((carrera) => (
+            <div
+              key={carrera.title}
+              className="flex-1 min-w-[300px] flex gap-5 rounded-[20px] overflow-hidden border border-[#00aeea] shadow-[0px_34px_90px_-28px_rgba(0,174,234,0.4)]"
+              style={{
+                background:
+                  "linear-gradient(0.61deg, rgba(1,7,42,0.2) 0.88%, rgba(0,174,234,0.2) 99.12%), linear-gradient(90deg, #033568 0%, #033568 100%)",
+              }}
+            >
+              {/* Info */}
+              <div className="flex flex-col gap-5 p-5 w-[280px] shrink-0 md:w-[340px]">
+                <h3 className="text-[28px] md:text-[32px] font-black text-white leading-tight">
+                  {carrera.title}
+                </h3>
+                <p className="text-lg text-white leading-relaxed">{carrera.description}</p>
+                <span className="self-start border border-[#ffc000] text-[#ffc000] text-base px-4 py-2 rounded-full">
+                  {carrera.duration}
+                </span>
+                <p className="text-[12px] text-[#00aeea] font-light">{carrera.rvoe}</p>
+                <a
+                  href="#contacto"
+                  className="self-start flex items-center gap-2 bg-[#00aeea] text-white font-semibold text-base px-5 py-3 rounded-full hover:bg-[#0099d0] transition-colors"
+                >
+                  Más información
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M5.83334 14.1667L14.1667 5.83334M14.1667 5.83334H7.5M14.1667 5.83334V12.5"
+                      stroke="white"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </a>
+              </div>
+
+              {/* Image */}
+              <div className="flex-1 min-h-[300px] relative overflow-hidden rounded-r-[20px]">
+                <img
+                  src={carrera.image}
+                  alt={carrera.title}
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
