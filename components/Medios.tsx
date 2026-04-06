@@ -1,18 +1,122 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
-const imgRectangle1 = "/medios-bg.png";
-const imgImage11 = "/medios-logo.png";
+const R = 40;
+
+const slides = [
+  {
+    logo: "/Medios-1.webp",
+    description: "\"Educación de vanguardia y oportunidades sin precedentes en la región\"",
+    url: "#",
+  },
+  {
+    logo: "/Medios-2.webp",
+    description: "\"El Tecnológico de Software forma a los ingenieros que México necesita\"",
+    url: "#",
+  },
+  {
+    logo: "/Medios-3.webp",
+    description: "\"Una propuesta educativa que rompe esquemas en el sector tecnológico\"",
+    url: "#",
+  },
+  {
+    logo: "/Medios-4.webp",
+    description: "\"Innovación, idiomas e inteligencia artificial: la fórmula del futuro\"",
+    url: "#",
+  },
+  {
+    logo: "/Medios-5.webp",
+    description: "\"Triple titulación que abre puertas en el mercado tecnológico global\"",
+    url: "#",
+  },
+  {
+    logo: "/Medios-6.webp",
+    description: "\"La institución que prepara líderes tecnológicos para la transformación digital\"",
+    url: "#",
+  },
+  {
+    logo: "/Medios-7.webp",
+    description: "\"Aprender haciendo: el modelo educativo que está cambiando las reglas\"",
+    url: "#",
+  },
+  {
+    logo: "/Medios-8.webp",
+    description: "\"IA transversal en cada materia: así se forma al ingeniero del mañana\"",
+    url: "#",
+  },
+  {
+    logo: "/Medios-9.webp",
+    description: "\"Una generación lista para liderar la revolución tecnológica de Latinoamérica\"",
+    url: "#",
+  },
+];
 
 export default function Medios() {
   const [current, setCurrent] = useState(0);
 
+  const stageRef = useRef<HTMLDivElement>(null);
+  const micRef = useRef<HTMLDivElement>(null);
+  const arrowsRef = useRef<HTMLDivElement>(null);
+  const clipRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const compute = () => {
+      const stage = stageRef.current;
+      const mic = micRef.current;
+      const arrows = arrowsRef.current;
+      const clipEl = clipRef.current;
+      if (!stage || !mic || !arrows || !clipEl) return;
+
+      const W = stage.offsetWidth;
+      const H = stage.offsetHeight;
+      const mw = mic.offsetWidth;
+      const mh = mic.offsetHeight;
+      const aw = arrows.offsetWidth;
+      const ah = arrows.offsetHeight;
+
+      // Top-left cutout (mic icon), bottom-right cutout (arrows)
+      const path = [
+        `M ${mw + R} 0`,
+        `L ${W - R} 0`,
+        `A ${R} ${R} 0 0 1 ${W} ${R}`,
+        `L ${W} ${H - ah - R}`,
+        `A ${R} ${R} 0 0 1 ${W - R} ${H - ah}`,
+        `L ${W - aw + R} ${H - ah}`,
+        `A ${R} ${R} 0 0 0 ${W - aw} ${H - ah + R}`,
+        `L ${W - aw} ${H - R}`,
+        `A ${R} ${R} 0 0 1 ${W - aw - R} ${H}`,
+        `L ${R} ${H}`,
+        `A ${R} ${R} 0 0 1 ${0} ${H - R}`,
+        `L 0 ${mh + R}`,
+        `A ${R} ${R} 0 0 1 ${R} ${mh}`,
+        `L ${mw - R} ${mh}`,
+        `A ${R} ${R} 0 0 0 ${mw} ${mh - R}`,
+        `L ${mw} ${R}`,
+        `A ${R} ${R} 0 0 1 ${mw + R} ${0}`,
+        `Z`,
+      ].join(" ");
+
+      clipEl.style.clipPath = `path('${path}')`;
+    };
+
+    const ro = new ResizeObserver(compute);
+    [stageRef, micRef, arrowsRef].forEach((r) => r.current && ro.observe(r.current));
+    compute();
+    return () => ro.disconnect();
+  }, []);
+
+  const prev = () => setCurrent((c) => (c - 1 + slides.length) % slides.length);
+  const next = () => setCurrent((c) => (c + 1) % slides.length);
+  const slide = slides[current];
+
   return (
     <section className="py-20 px-6">
       <div className="max-w-[1320px] mx-auto flex gap-10 items-start flex-wrap">
+
         {/* Left: text */}
-        <div className="flex flex-col gap-5 max-w-[600px] flex-1 min-w-[280px]">
+        <div className="flex flex-col gap-5 max-w-[500px] flex-1 min-w-[280px]">
           <h2 className="text-[clamp(36px,4vw,64px)] font-black leading-[1.1]">
             <span className="text-[#00aeea]">Tecnológico de software</span>
             <span className="text-[#01072a]"> en los medios</span>
@@ -22,119 +126,98 @@ export default function Medios() {
           </p>
         </div>
 
-        {/* Right: featured media card */}
-        <div className="relative rounded-[20px] overflow-hidden flex-1 min-w-[300px] max-w-[650px]">
-          {/* Background image */}
-          <img
-            src={imgRectangle1}
-            alt="Entrevista Tecnológico de Software"
-            className="w-full h-[400px] object-cover block"
-          />
+        {/* Right: clip-path card — desktop */}
+        <div className="relative hidden md:block flex-1 min-w-[360px] max-w-[650px] h-[480px] lg:h-[520px]" ref={stageRef}>
 
-          {/* Overlay content */}
-          <div className="absolute inset-0 flex flex-col justify-between p-10">
-            {/* Mic icon top-left */}
-            <div className="self-start bg-white/10 backdrop-blur-sm rounded-xl p-2">
-              <svg
-                width="32"
-                height="32"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M12 1C10.34 1 9 2.34 9 4V12C9 13.66 10.34 15 12 15C13.66 15 15 13.66 15 12V4C15 2.34 13.66 1 12 1Z"
-                  fill="white"
-                />
-                <path
-                  d="M19 10V12C19 15.87 15.87 19 12 19C8.13 19 5 15.87 5 12V10H3V12C3 16.48 6.48 20.22 11 20.9V23H13V20.9C17.52 20.22 21 16.48 21 12V10H19Z"
-                  fill="white"
-                />
+          {/* Blue gradient fill — clip-path applied via JS */}
+          <div
+            ref={clipRef}
+            className="absolute inset-0 flex flex-col items-center justify-center gap-6 px-14 py-12 text-center"
+            style={{ background: "linear-gradient(135deg, #00aeea 0%, #014a7a 60%, #01072a 100%)" }}
+          >
+            <img
+              src={slide.logo}
+              alt="Medio de comunicación"
+              className="h-14 w-auto object-contain brightness-0 invert"
+            />
+            <p className="text-white text-lg leading-relaxed max-w-[360px]">
+              {slide.description}
+            </p>
+            <a
+              href={slide.url}
+              className="flex items-center gap-2 bg-white text-[#00aeea] font-semibold text-base px-6 py-3 rounded-full hover:bg-[#f0f9ff] transition-colors"
+            >
+              Ver entrevista
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5.83334 14.1667L14.1667 5.83334M14.1667 5.83334H7.5M14.1667 5.83334V12.5" stroke="#00aeea" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </a>
+          </div>
+
+          {/* Mic icon — top-left, outside clip */}
+          <div ref={micRef} className="absolute top-0 left-0 z-10 bg-[#eeeeee] rounded-br-[40px] p-5">
+            <div className="flex items-center justify-center w-12 h-12 rounded-full bg-[#00aeea]">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 1C10.34 1 9 2.34 9 4V12C9 13.66 10.34 15 12 15C13.66 15 15 13.66 15 12V4C15 2.34 13.66 1 12 1Z" fill="white" />
+                <path d="M19 10V12C19 15.87 15.87 19 12 19C8.13 19 5 15.87 5 12V10H3V12C3 16.48 6.48 20.22 11 20.9V23H13V20.9C17.52 20.22 21 16.48 21 12V10H19Z" fill="white" />
               </svg>
             </div>
+          </div>
 
-            {/* Bottom content */}
-            <div className="flex flex-col gap-4">
-              <img
-                src={imgImage11}
-                alt="Medio de comunicación"
-                className="h-[50px] w-auto object-contain object-left"
-              />
-              <p className="text-white text-xl leading-relaxed max-w-[320px]">
-                "Educación de vanguardia y oportunidades sin precedentes en la región"
-              </p>
-              <div className="flex items-center justify-between">
-                <a
-                  href="#"
-                  className="flex items-center gap-2 bg-[#00aeea] text-white font-semibold text-base px-5 py-3 rounded-full hover:bg-[#0099d0] transition-colors"
-                >
-                  Ver entrevista
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 20 20"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M5.83334 14.1667L14.1667 5.83334M14.1667 5.83334H7.5M14.1667 5.83334V12.5"
-                      stroke="white"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </a>
-
-                {/* Carousel controls */}
-                <div className="flex gap-3">
-                  <button
-                    onClick={() => setCurrent((p) => Math.max(0, p - 1))}
-                    className="bg-[#00aeea] text-white p-3 rounded-full hover:bg-[#0099d0] transition-colors"
-                    aria-label="Anterior"
-                  >
-                    <svg
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M19 12H5M5 12L12 19M5 12L12 5"
-                        stroke="white"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </button>
-                  <button
-                    onClick={() => setCurrent((p) => p + 1)}
-                    className="bg-[#00aeea] text-white p-3 rounded-full hover:bg-[#0099d0] transition-colors"
-                    aria-label="Siguiente"
-                  >
-                    <svg
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M5 12H19M19 12L12 5M19 12L12 19"
-                        stroke="white"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </button>
-                </div>
-              </div>
-            </div>
+          {/* Arrows — bottom-right, outside clip */}
+          <div ref={arrowsRef} className="absolute bottom-0 right-0 z-10 bg-[#eeeeee] rounded-tl-[40px] p-5 flex items-center gap-3">
+            <button
+              onClick={prev}
+              aria-label="Anterior"
+              className="flex items-center justify-center w-10 h-10 rounded-full bg-[#00aeea] text-white hover:bg-[#0099d0] transition-colors"
+            >
+              <ArrowLeft className="w-5 h-5" />
+            </button>
+            <span className="text-sm font-semibold text-[#01072a] min-w-[40px] text-center">
+              {current + 1} / {slides.length}
+            </span>
+            <button
+              onClick={next}
+              aria-label="Siguiente"
+              className="flex items-center justify-center w-10 h-10 rounded-full bg-[#00aeea] text-white hover:bg-[#0099d0] transition-colors"
+            >
+              <ArrowRight className="w-5 h-5" />
+            </button>
           </div>
         </div>
+
+        {/* Mobile — simple stack */}
+        <div className="md:hidden w-full flex flex-col gap-4">
+          <div
+            className="w-full rounded-[32px] flex flex-col items-center justify-center gap-5 px-8 py-10 text-center"
+            style={{ background: "linear-gradient(135deg, #00aeea 0%, #014a7a 60%, #01072a 100%)", minHeight: 320 }}
+          >
+            <img
+              src={slide.logo}
+              alt="Medio de comunicación"
+              className="h-12 w-auto object-contain brightness-0 invert"
+            />
+            <p className="text-white text-base leading-relaxed">{slide.description}</p>
+            <a
+              href={slide.url}
+              className="flex items-center gap-2 bg-white text-[#00aeea] font-semibold text-sm px-5 py-3 rounded-full"
+            >
+              Ver entrevista
+            </a>
+          </div>
+
+          {/* Mobile arrows */}
+          <div className="flex justify-center items-center gap-3">
+            <button onClick={prev} aria-label="Anterior" className="flex items-center justify-center w-10 h-10 rounded-full bg-[#00aeea] text-white">
+              <ArrowLeft className="w-5 h-5" />
+            </button>
+            <span className="text-sm font-semibold text-[#01072a]">{current + 1} / {slides.length}</span>
+            <button onClick={next} aria-label="Siguiente" className="flex items-center justify-center w-10 h-10 rounded-full bg-[#00aeea] text-white">
+              <ArrowRight className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
+
       </div>
     </section>
   );

@@ -5,7 +5,7 @@ export default function Quote() {
         <p className="text-[clamp(48px,5vw,64px)] text-[#01072a] leading-[1.1] w-full">
           Haz realidad
         </p>
-        <p className="text-[clamp(60px,8vw,120px)] leading-[1.1] w-full text-[#00aeea]">
+        <p className="animated-gradient-text text-[clamp(60px,8vw,120px)] leading-[1.1] w-full">
           #ElFuturoQueSueñas
         </p>
       </div>

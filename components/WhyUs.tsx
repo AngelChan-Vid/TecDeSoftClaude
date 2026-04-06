@@ -73,8 +73,8 @@ export default function WhyUs() {
             </p>
           </div>
 
-          {/* Arrow buttons */}
-          <div className="flex shrink-0 items-center gap-2">
+          {/* Arrow buttons — desktop only */}
+          <div className="hidden md:flex shrink-0 items-center gap-2">
             <button
               onClick={() => carouselApi?.scrollPrev()}
               disabled={!canScrollPrev}
@@ -127,6 +127,26 @@ export default function WhyUs() {
             ))}
           </CarouselContent>
         </Carousel>
+
+        {/* Arrow buttons — mobile only, below carousel */}
+        <div className="flex md:hidden justify-center items-center gap-2">
+          <button
+            onClick={() => carouselApi?.scrollPrev()}
+            disabled={!canScrollPrev}
+            aria-label="Anterior"
+            className="flex items-center justify-center w-10 h-10 rounded-full bg-[#00aeea] text-white transition-opacity disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#0099d0]"
+          >
+            <ArrowLeft className="w-5 h-5" />
+          </button>
+          <button
+            onClick={() => carouselApi?.scrollNext()}
+            disabled={!canScrollNext}
+            aria-label="Siguiente"
+            className="flex items-center justify-center w-10 h-10 rounded-full bg-[#00aeea] text-white transition-opacity disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#0099d0]"
+          >
+            <ArrowRight className="w-5 h-5" />
+          </button>
+        </div>
       </div>
     </section>
   );
