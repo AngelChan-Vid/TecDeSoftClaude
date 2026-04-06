@@ -1,5 +1,5 @@
-const imgImageContainer = "https://www.figma.com/api/mcp/asset/73fbe4d9-10b4-4376-b4b7-1b4a9bcdf0a7";
-const imgImageContainer1 = "https://www.figma.com/api/mcp/asset/4dbc5799-01ae-48e7-a469-8f499e6f8dd6";
+const imgImageContainer = "/carreras1.png";
+const imgImageContainer1 = "/carreras2.png";
 
 const carreras = [
   {

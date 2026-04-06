@@ -1,12 +1,12 @@
-const imgImage4 = "https://www.figma.com/api/mcp/asset/0198f45a-8c9a-494e-9b34-c15870cb0d43";
-const imgImage5 = "https://www.figma.com/api/mcp/asset/e9611cf8-4413-44be-b4d2-285f68bc2748";
-const imgImage6 = "https://www.figma.com/api/mcp/asset/6c9a0a58-b6c5-4acd-bffe-592498788579";
-const imgImage2 = "https://www.figma.com/api/mcp/asset/08780cff-1782-427d-b4e9-d9c60d1ec94f";
-const imgImage9 = "https://www.figma.com/api/mcp/asset/0a6ed123-e444-4b07-b835-63675cbc4c13";
-const imgImage3 = "https://www.figma.com/api/mcp/asset/7e84f354-98ed-482e-8a39-1d160fb62fd6";
-const imgImage7 = "https://www.figma.com/api/mcp/asset/8d1b0cc0-ce08-4634-b234-0a53dd6069fa";
-const imgImage8 = "https://www.figma.com/api/mcp/asset/6cb7b476-559f-43de-866b-db1e20bec453";
-const imgImage10 = "https://www.figma.com/api/mcp/asset/fcfe485b-b63d-429d-a675-b0652e5cf457";
+const imgImage4 = "/aliados-blueocean.png";
+const imgImage5 = "/aliados-egob.png";
+const imgImage6 = "/aliados-hayasoft.png";
+const imgImage2 = "/aliados-cisco.png";
+const imgImage9 = "/aliados-accenture.png";
+const imgImage3 = "/aliados-deloitte.png";
+const imgImage7 = "/aliados-jalti.png";
+const imgImage8 = "/aliados-texas.png";
+const imgImage10 = "/aliados-aws.png";
 
 const logosRow1 = [
   { src: imgImage4, alt: "Aliado 1" },

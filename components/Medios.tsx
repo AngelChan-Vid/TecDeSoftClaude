@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 
-const imgRectangle1 = "https://www.figma.com/api/mcp/asset/1b8901e8-a8aa-4102-9b41-c1f6862c97f6";
-const imgImage11 = "https://www.figma.com/api/mcp/asset/30e389c2-fbc9-41c1-af2a-2157de718fc0";
+const imgRectangle1 = "/medios-bg.png";
+const imgImage11 = "/medios-logo.png";
 
 export default function Medios() {
   const [current, setCurrent] = useState(0);
