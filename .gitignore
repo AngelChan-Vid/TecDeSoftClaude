@@ -11,6 +11,11 @@ public/.DS_Store
 .env.test.local
 .env.production.local
 
+# OpenNext / Wrangler build artifacts
+.open-next
+.wrangler
+.dev.vars
+
 # Editor
 .vscode/settings.json
 *.swp
