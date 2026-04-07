@@ -1,0 +1,5 @@
+# Redirect www to apex domain (adjust domain name as needed)
+# https://www.tecdesw.com/* -> https://tecdesw.com/:splat
+# Cloudflare Pages handles this natively in the dashboard under Custom Domains,
+# but you can also enforce it here:
+# https://www.tecdesw.com/* https://tecdesw.com/:splat 301
