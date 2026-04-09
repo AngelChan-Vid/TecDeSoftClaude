@@ -20,3 +20,7 @@ public/.DS_Store
 .vscode/settings.json
 *.swp
 *.swo
+
+# Claude Code
+.agents/
+skills-lock.json
