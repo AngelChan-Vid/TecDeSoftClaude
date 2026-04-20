@@ -2,7 +2,7 @@
 
 import { useRef, useEffect } from "react";
 
-const imgBecas = "/becas.png";
+const imgBecas = "/home/becas.png";
 const R = 40;
 
 export default function Becas() {

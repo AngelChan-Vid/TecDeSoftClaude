@@ -1,12 +1,12 @@
-const imgImage4 = "/aliados-blueocean.png";
-const imgImage5 = "/aliados-egob.png";
-const imgImage6 = "/aliados-hayasoft.png";
-const imgImage2 = "/aliados-cisco.png";
-const imgImage9 = "/aliados-accenture.png";
-const imgImage3 = "/aliados-deloitte.png";
-const imgImage7 = "/aliados-jalti.png";
-const imgImage8 = "/aliados-texas.png";
-const imgImage10 = "/aliados-aws.png";
+const imgImage4 = "/home/aliados-blueocean.png";
+const imgImage5 = "/home/aliados-egob.png";
+const imgImage6 = "/home/aliados-hayasoft.png";
+const imgImage2 = "/home/aliados-cisco.png";
+const imgImage9 = "/home/aliados-accenture.png";
+const imgImage3 = "/home/aliados-deloitte.png";
+const imgImage7 = "/home/aliados-jalti.png";
+const imgImage8 = "/home/aliados-texas.png";
+const imgImage10 = "/home/aliados-aws.png";
 
 const logosRow1 = [
   { src: imgImage4, alt: "Aliado 1" },

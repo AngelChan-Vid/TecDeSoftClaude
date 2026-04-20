@@ -1,25 +1,9 @@
 /*
-  # Prevent clickjacking
   X-Frame-Options: DENY
-
-  # Prevent MIME-type sniffing
   X-Content-Type-Options: nosniff
-
-  # Control referrer information sent with requests
   Referrer-Policy: strict-origin-when-cross-origin
-
-  # Enforce HTTPS for 1 year (Cloudflare also handles this, belt-and-suspenders)
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
-
-  # Restrict browser features not used by this site
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
-
-  # Content Security Policy
-  # - script-src 'unsafe-inline': required for Next.js hydration chunks
-  # - style-src 'unsafe-inline': required for Tailwind/inline styles
-  # - img-src data:: required for inline SVG data URIs
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';
-
-  # Cross-Origin policies
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://js.hs-scripts.com https://js.hsforms.net https://js.hscollectedforms.net https://js.hs-analytics.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://www.google-analytics.com https://stats.g.doubleclick.net https://api.hubapi.com https://forms.hubspot.com; frame-src https://forms.hubspot.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://forms.hubspot.com;

@@ -7,47 +7,47 @@ const R = 40;
 
 const slides = [
   {
-    logo: "/Medios-1.webp",
+    logo: "/home/Medios-1.webp",
     description: "\"Educación de vanguardia y oportunidades sin precedentes en la región\"",
     url: "#",
   },
   {
-    logo: "/Medios-2.webp",
+    logo: "/home/Medios-2.webp",
     description: "\"El Tecnológico de Software forma a los ingenieros que México necesita\"",
     url: "#",
   },
   {
-    logo: "/Medios-3.webp",
+    logo: "/home/Medios-3.webp",
     description: "\"Una propuesta educativa que rompe esquemas en el sector tecnológico\"",
     url: "#",
   },
   {
-    logo: "/Medios-4.webp",
+    logo: "/home/Medios-4.webp",
     description: "\"Innovación, idiomas e inteligencia artificial: la fórmula del futuro\"",
     url: "#",
   },
   {
-    logo: "/Medios-5.webp",
+    logo: "/home/Medios-5.webp",
     description: "\"Triple titulación que abre puertas en el mercado tecnológico global\"",
     url: "#",
   },
   {
-    logo: "/Medios-6.webp",
+    logo: "/home/Medios-6.webp",
     description: "\"La institución que prepara líderes tecnológicos para la transformación digital\"",
     url: "#",
   },
   {
-    logo: "/Medios-7.webp",
+    logo: "/home/Medios-7.webp",
     description: "\"Aprender haciendo: el modelo educativo que está cambiando las reglas\"",
     url: "#",
   },
   {
-    logo: "/Medios-8.webp",
+    logo: "/home/Medios-8.webp",
     description: "\"IA transversal en cada materia: así se forma al ingeniero del mañana\"",
     url: "#",
   },
   {
-    logo: "/Medios-9.webp",
+    logo: "/home/Medios-9.webp",
     description: "\"Una generación lista para liderar la revolución tecnológica de Latinoamérica\"",
     url: "#",
   },

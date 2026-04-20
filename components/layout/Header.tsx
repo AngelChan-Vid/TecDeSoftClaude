@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-const imgLogo = "/TecDeSw_Logo_White.png";
+const imgLogo = "/shared/TecDeSw_Logo_White.png";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);

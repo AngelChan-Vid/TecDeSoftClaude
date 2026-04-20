@@ -11,25 +11,25 @@ import {
 
 const cards = [
   {
-    image: "/Triple-titulación.webp",
+    image: "/home/Triple-titulación.webp",
     title: "Triple titulación",
     description:
       "Obtén tres certificaciones reconocidas internacionalmente que potencian tu perfil profesional y te abren puertas en el mercado global.",
   },
   {
-    image: "/IA-Transversal.webp",
+    image: "/home/IA-Transversal.webp",
     title: "IA Transversal",
     description:
       "Inteligencia artificial integrada en todas las materias. Aprende a usar herramientas de IA como motor de productividad desde el primer día.",
   },
   {
-    image: "/Tech-English.webp",
+    image: "/home/Tech-English.webp",
     title: "Tech English",
     description:
       "Domina el inglés técnico que necesitas para trabajar en equipos internacionales y acceder a documentación y recursos globales.",
   },
   {
-    image: "/Habilidades-de-negocio.webp",
+    image: "/home/Habilidades-de-negocio.webp",
     title: "Habilidades de negocio",
     description:
       "Complementa tu formación técnica con competencias de gestión, liderazgo y emprendimiento para destacar en cualquier entorno.",

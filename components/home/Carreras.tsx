@@ -1,5 +1,5 @@
-const imgImageContainer = "/carreras1.png";
-const imgImageContainer1 = "/carreras2.png";
+const imgImageContainer = "/home/carreras1.png";
+const imgImageContainer1 = "/home/carreras2.png";
 
 const carreras = [
   {
