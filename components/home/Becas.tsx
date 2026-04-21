@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useEffect } from "react";
+import FadeIn from "@/components/ui/FadeIn";
 
 const imgBecas = "/home/becas.png";
 const R = 40;
@@ -60,6 +61,7 @@ export default function Becas() {
 
   return (
     <section className="py-20 px-6">
+      <FadeIn>
       <div className="max-w-[1320px] mx-auto">
 
         {/* ── Desktop / Tablet (md+) ── */}
@@ -133,6 +135,7 @@ export default function Becas() {
         </div>
 
       </div>
+      </FadeIn>
     </section>
   );
 }

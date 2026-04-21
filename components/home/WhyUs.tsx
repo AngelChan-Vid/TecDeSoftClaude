@@ -8,6 +8,7 @@ import {
   CarouselItem,
   type CarouselApi,
 } from "@/components/ui/carousel";
+import FadeIn from "@/components/ui/FadeIn";
 
 const cards = [
   {
@@ -56,6 +57,7 @@ export default function WhyUs() {
 
   return (
     <section id="oferta" className="py-20 px-6">
+      <FadeIn>
       <div className="max-w-[1320px] mx-auto flex flex-col gap-10">
         {/* Header row */}
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
@@ -148,6 +150,7 @@ export default function WhyUs() {
           </button>
         </div>
       </div>
+      </FadeIn>
     </section>
   );
 }

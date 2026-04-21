@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import FadeIn from "@/components/ui/FadeIn";
 
 const programas = [
   "Desarrollo de Software y Negocios Digitales",
@@ -32,6 +33,7 @@ export default function ContactForm() {
 
   return (
     <section id="contacto" className="py-20 px-6">
+      <FadeIn>
       <div className="max-w-[1320px] mx-auto flex flex-col gap-10 items-center">
         {/* Title block */}
         <div className="flex flex-col gap-5 items-center text-center max-w-[874px]">
@@ -204,6 +206,7 @@ export default function ContactForm() {
           </div>
         </form>
       </div>
+      </FadeIn>
     </section>
   );
 }

@@ -23,9 +23,12 @@ const logosRow2 = [
   { src: imgImage10, alt: "Aliado 9" },
 ];
 
+import FadeIn from "@/components/ui/FadeIn";
+
 export default function Aliados() {
   return (
     <section className="py-20 px-6">
+      <FadeIn>
       <div className="max-w-[1320px] mx-auto flex flex-col gap-10 items-center">
         {/* Title block */}
         <div className="flex flex-col gap-5 items-center text-center max-w-[874px]">
@@ -63,6 +66,7 @@ export default function Aliados() {
           ))}
         </div>
       </div>
+      </FadeIn>
     </section>
   );
 }

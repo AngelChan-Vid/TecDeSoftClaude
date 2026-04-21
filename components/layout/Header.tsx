@@ -11,20 +11,20 @@ export default function Header() {
     <header className="fixed top-0 left-0 right-0 z-50 flex justify-center px-6 py-5">
       <nav className="flex items-center justify-between bg-[#01072a] rounded-full px-8 py-4 w-full max-w-[1320px] h-[76px]">
         {/* Logo */}
-        <div className="flex items-center shrink-0">
+        <a href="/" className="flex items-center shrink-0">
           <img
             src={imgLogo}
             alt="Tecnológico de Software"
             className="h-10 w-auto object-contain"
           />
-        </div>
+        </a>
 
         {/* Nav links — desktop */}
         <div className="hidden md:flex items-center gap-6">
           <a href="#oferta" className="text-white text-base hover:text-[#00aeea] transition-colors whitespace-nowrap">
             Oferta educativa
           </a>
-          <a href="#tecnologico" className="text-white text-base hover:text-[#00aeea] transition-colors whitespace-nowrap">
+          <a href="/el-tecnologico" className="text-white text-base hover:text-[#00aeea] transition-colors whitespace-nowrap">
             El Tecnológico
           </a>
           <a href="#contacto" className="text-white text-base hover:text-[#00aeea] transition-colors whitespace-nowrap">
@@ -72,7 +72,7 @@ export default function Header() {
       {menuOpen && (
         <div className="md:hidden absolute top-[96px] left-6 right-6 bg-[#01072a] rounded-2xl px-6 py-6 flex flex-col gap-4">
           <a href="#oferta" onClick={() => setMenuOpen(false)} className="text-white text-base hover:text-[#00aeea] transition-colors">Oferta educativa</a>
-          <a href="#tecnologico" onClick={() => setMenuOpen(false)} className="text-white text-base hover:text-[#00aeea] transition-colors">El Tecnológico</a>
+          <a href="/el-tecnologico" onClick={() => setMenuOpen(false)} className="text-white text-base hover:text-[#00aeea] transition-colors">El Tecnológico</a>
           <a href="#contacto" onClick={() => setMenuOpen(false)} className="text-white text-base hover:text-[#00aeea] transition-colors">Contacto</a>
           <a href="#" className="flex items-center gap-2 border-2 border-[#00aeea] text-[#00aeea] font-semibold text-base px-4 py-2 rounded-full w-fit">IntraTec</a>
           <a href="#contacto" onClick={() => setMenuOpen(false)} className="bg-[#00aeea] text-white font-semibold text-base px-4 py-2 rounded-full w-fit">Más información</a>

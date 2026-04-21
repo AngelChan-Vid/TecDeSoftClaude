@@ -2,6 +2,7 @@
 
 import { useRef, useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import FadeIn from "@/components/ui/FadeIn";
 
 const R = 40;
 
@@ -113,6 +114,7 @@ export default function Medios() {
 
   return (
     <section className="py-20 px-6">
+      <FadeIn>
       <div className="max-w-[1320px] mx-auto flex gap-10 items-start flex-wrap">
 
         {/* Left: text */}
@@ -219,6 +221,7 @@ export default function Medios() {
         </div>
 
       </div>
+      </FadeIn>
     </section>
   );
 }
