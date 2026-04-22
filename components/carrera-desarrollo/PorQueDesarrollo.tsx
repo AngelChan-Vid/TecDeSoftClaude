@@ -23,7 +23,7 @@ const cards = [
 
 export default function PorQueDesarrollo() {
   return (
-    <section className="min-h-screen py-20 px-6 flex flex-col justify-center">
+    <section className="py-20 lg:min-h-screen px-6 flex flex-col justify-center">
       <FadeIn>
         <div className="max-w-[1320px] mx-auto flex flex-col gap-10">
           {/* Title block */}

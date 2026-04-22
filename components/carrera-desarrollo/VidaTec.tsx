@@ -17,7 +17,7 @@ const features = [
 
 export default function VidaTec() {
   return (
-    <section className="min-h-screen py-20 px-4 sm:px-6 flex flex-col justify-center">
+    <section className="py-20 lg:min-h-screen px-4 sm:px-6 flex flex-col justify-center">
       <FadeIn>
         <div className="max-w-[1320px] mx-auto flex flex-col md:flex-row items-center gap-10 lg:gap-16">
 

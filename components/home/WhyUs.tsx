@@ -56,7 +56,7 @@ export default function WhyUs() {
   }, [carouselApi]);
 
   return (
-    <section id="oferta" className="min-h-screen py-20 px-6 flex flex-col justify-center">
+    <section id="oferta" className="py-20 lg:min-h-screen px-6 flex flex-col justify-center">
       <FadeIn>
       <div className="max-w-[1320px] mx-auto flex flex-col gap-10">
         {/* Header row */}
