@@ -15,25 +15,31 @@ const cards = [
     image: "/home/Triple-titulación.webp",
     title: "Triple titulación",
     description:
-      "Obtén tres certificaciones reconocidas internacionalmente que potencian tu perfil profesional y te abren puertas en el mercado global.",
+      "Obtén tres grados académicos a lo largo de tu formación, diseñados para desarrollar tus habilidades en tecnología y negocios digitales, acelerando tu inserción en el mundo profesional.",
   },
   {
     image: "/home/IA-Transversal.webp",
     title: "IA Transversal",
     description:
-      "Inteligencia artificial integrada en todas las materias. Aprende a usar herramientas de IA como motor de productividad desde el primer día.",
+      "Aprende a usar Inteligencia Artificial de alto nivel como herramienta clave para resolver problemas, automatizar procesos y mejorar tu desempeño desde el primer día.",
   },
   {
     image: "/home/Tech-English.webp",
-    title: "Tech English",
+    title: "Inglés para tecnología",
     description:
       "Domina el inglés técnico que necesitas para trabajar en equipos internacionales y acceder a documentación y recursos globales.",
   },
   {
     image: "/home/Habilidades-de-negocio.webp",
-    title: "Habilidades de negocio",
+    title: "Negocios & innovación Tecnológica",
     description:
-      "Complementa tu formación técnica con competencias de gestión, liderazgo y emprendimiento para destacar en cualquier entorno.",
+      "Combina negocio, emprendimiento e innovación tecnológica para crear soluciones, identificar oportunidades y desarrollar proyectos con impacto real en la industria.",
+  },
+  {
+    image: "/home/habilidades-personales.png",
+    title: "Habilidades personales de alto desempeño",
+    description:
+      "Fortalece habilidades como comunicación, liderazgo y trabajo en equipo, fundamentales para destacar en entornos profesionales y adaptarte a los retos de la industria.",
   },
 ];
 
