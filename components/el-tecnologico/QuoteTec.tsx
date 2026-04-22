@@ -1,25 +1,27 @@
-import FadeIn from "@/components/ui/FadeIn";
+import ScrollReveal from "@/components/ui/ScrollReveal";
 
 export default function QuoteTec() {
   return (
-    <section className="py-20 px-4 sm:px-6">
-      <FadeIn>
-      <div className="max-w-[1320px] mx-auto flex flex-col items-center gap-8 text-center">
+    <section className="min-h-screen px-6 sm:px-10 flex flex-col items-center justify-center gap-10 py-24">
+      <img
+        src="/el-tecnologico/logo-color.png"
+        alt="Tecnológico de Software"
+        className="h-14 w-auto object-contain"
+      />
 
-        <img
-          src="/el-tecnologico/logo-color.png"
-          alt="Tecnológico de Software"
-          className="h-14 w-auto object-contain"
-        />
-
-        {/* Quote */}
-        <p className="text-[clamp(28px,3.5vw,40px)] font-black text-[#00aeea] leading-[1.2] max-w-[856px]">
-          "Formamos profesionales en tecnología y negocios digitales con experiencia profesional,
-          visión de negocio y habilidades para integrarse al mercado laboral desde etapas tempranas."
-        </p>
-
+      <div className="max-w-[860px] w-full text-center">
+        <ScrollReveal
+          baseOpacity={0}
+          enableBlur={true}
+          baseRotation={4}
+          blurStrength={8}
+          containerClassName="text-[#00aeea]"
+          textClassName="text-[clamp(28px,3.5vw,48px)]"
+          wordAnimationEnd="bottom center"
+        >
+          "Formamos profesionales en tecnología y negocios digitales con experiencia profesional, visión de negocio y habilidades para integrarse al mercado laboral desde etapas tempranas."
+        </ScrollReveal>
       </div>
-      </FadeIn>
     </section>
   );
 }

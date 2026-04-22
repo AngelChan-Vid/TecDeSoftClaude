@@ -9,7 +9,7 @@ import FadeIn from "@/components/ui/FadeIn";
 
 export default function ProblemaTec() {
   return (
-    <section className="py-20 px-4 sm:px-6">
+    <section className="min-h-screen py-20 px-4 sm:px-6 flex flex-col justify-center">
       <FadeIn>
       <div className="max-w-[1320px] mx-auto flex flex-col items-center gap-12">
 

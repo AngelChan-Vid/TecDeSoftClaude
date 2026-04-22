@@ -27,7 +27,7 @@ import FadeIn from "@/components/ui/FadeIn";
 
 export default function Aliados() {
   return (
-    <section className="py-20 px-6">
+    <section className="min-h-screen py-20 px-6 flex flex-col justify-center">
       <FadeIn>
       <div className="max-w-[1320px] mx-auto flex flex-col gap-10 items-center">
         {/* Title block */}

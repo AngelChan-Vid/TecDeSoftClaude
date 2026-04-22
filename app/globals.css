@@ -34,6 +34,16 @@ body {
   100% { background-position: 0% 50%; }
 }
 
+@keyframes splitCharIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.split-char {
+  display: inline-block;
+  opacity: 0;
+  animation: splitCharIn 0.35s ease forwards;
+}
+
 .animated-gradient-text {
   background: linear-gradient(90deg, #00aeea, #01072a, #00aeea);
   background-size: 200% 200%;
@@ -41,4 +51,16 @@ body {
   background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: gradient-shift 4s ease infinite;
+}
+
+.ruta-bg {
+  background: linear-gradient(135deg, #01072a 0%, #033568 40%, #01072a 60%, #00aeea 100%);
+  background-size: 300% 300%;
+  animation: ruta-gradient 10s ease infinite;
+}
+
+@keyframes ruta-gradient {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }

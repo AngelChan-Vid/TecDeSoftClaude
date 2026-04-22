@@ -1,12 +1,12 @@
 import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
 import HeroTec from "@/components/el-tecnologico/HeroTec";
 import EnfoqueTec from "@/components/el-tecnologico/EnfoqueTec";
 import ProblemaTec from "@/components/el-tecnologico/ProblemaTec";
 import SolucionTec from "@/components/el-tecnologico/SolucionTec";
-import MisionVision from "@/components/el-tecnologico/MisionVision";
 import QuoteTec from "@/components/el-tecnologico/QuoteTec";
-import CulturaTec from "@/components/el-tecnologico/CulturaTec";
-import ValoresTec from "@/components/el-tecnologico/ValoresTec";
+import MisionVisionValores from "@/components/el-tecnologico/MisionVisionValores";
+import Aliados from "@/components/home/Aliados";
 import EquipoTec from "@/components/el-tecnologico/EquipoTec";
 import FormTec from "@/components/el-tecnologico/FormTec";
 
@@ -25,17 +25,12 @@ export default function ElTecnologicoPage() {
       <ProblemaTec />
       <SolucionTec />
       <QuoteTec />
-      <MisionVision />
-      <CulturaTec />
-      <ValoresTec />
+      <MisionVisionValores />
+      <Aliados />
       <EquipoTec />
       <FormTec />
 
-      <footer className="bg-[#01072a] text-white text-center py-8 px-6 mt-10">
-        <p className="text-sm opacity-60">
-          © 2026 Tecnológico de Software. Todos los derechos reservados.
-        </p>
-      </footer>
+      <Footer />
     </main>
   );
 }

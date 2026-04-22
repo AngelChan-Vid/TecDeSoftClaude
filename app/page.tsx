@@ -7,6 +7,7 @@ import Quote from "@/components/home/Quote";
 import Aliados from "@/components/home/Aliados";
 import Medios from "@/components/home/Medios";
 import ContactForm from "@/components/home/ContactForm";
+import Footer from "@/components/layout/Footer";
 
 export default function Home() {
   return (
@@ -21,11 +22,7 @@ export default function Home() {
       <Medios />
       <ContactForm />
 
-      <footer className="bg-[#01072a] text-white text-center py-8 px-6 mt-10">
-        <p className="text-sm opacity-60">
-          © 2026 Tecnológico de Software. Todos los derechos reservados.
-        </p>
-      </footer>
+      <Footer />
     </main>
   );
 }

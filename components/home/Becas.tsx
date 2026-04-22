@@ -60,7 +60,7 @@ export default function Becas() {
   }, []);
 
   return (
-    <section className="py-20 px-6">
+    <section className="min-h-screen py-20 px-6 flex flex-col justify-center">
       <FadeIn>
       <div className="max-w-[1320px] mx-auto">
 

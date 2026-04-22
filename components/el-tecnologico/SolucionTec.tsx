@@ -20,7 +20,7 @@ import FadeIn from "@/components/ui/FadeIn";
 
 export default function SolucionTec() {
   return (
-    <section className="py-6 px-4 sm:px-6">
+    <section className="min-h-screen py-20 px-4 sm:px-6 flex flex-col justify-center">
       <FadeIn>
       <div
         className="max-w-[1320px] mx-auto rounded-[32px] sm:rounded-[48px] p-8 sm:p-10 flex flex-col gap-8"

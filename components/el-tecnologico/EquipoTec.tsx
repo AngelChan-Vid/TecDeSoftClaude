@@ -30,7 +30,7 @@ function PersonCard({ name, role, img }: { name: string; role: string; img: stri
 
 export default function EquipoTec() {
   return (
-    <section className="py-20 px-4 sm:px-6 flex flex-col gap-16">
+    <section className="min-h-screen py-20 px-4 sm:px-6 flex flex-col gap-16 justify-center">
 
       {/* Equipo Administrativo */}
       <FadeIn>

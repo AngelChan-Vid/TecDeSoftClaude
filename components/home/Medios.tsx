@@ -113,7 +113,7 @@ export default function Medios() {
   const slide = slides[current];
 
   return (
-    <section className="py-20 px-6">
+    <section className="min-h-screen py-20 px-6 flex flex-col justify-center">
       <FadeIn>
       <div className="max-w-[1320px] mx-auto flex gap-10 items-start flex-wrap">
 

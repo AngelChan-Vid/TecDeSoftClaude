@@ -7,7 +7,7 @@ export default function MisionVision() {
       {/* Misión — image left, text right on md+ */}
       <FadeIn>
       <div className="max-w-[1320px] mx-auto flex flex-col md:flex-row gap-8 lg:gap-12 items-center">
-        <div className="w-full md:w-[48%] rounded-[24px] overflow-hidden aspect-[16/10]">
+        <div className="w-full md:w-[48%] rounded-none overflow-hidden aspect-[16/10]">
           <img
             src="/el-tecnologico/mision.webp"
             alt="Nuestra misión"
@@ -47,7 +47,7 @@ export default function MisionVision() {
             nuestra sociedad.
           </p>
         </div>
-        <div className="w-full md:w-[48%] rounded-[24px] overflow-hidden aspect-[16/10] md:scale-x-[-1]">
+        <div className="w-full md:w-[48%] rounded-none overflow-hidden aspect-[16/10] md:scale-x-[-1]">
           <img
             src="/el-tecnologico/vision.webp"
             alt="Nuestra visión"
