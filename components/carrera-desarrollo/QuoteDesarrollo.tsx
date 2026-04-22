@@ -2,7 +2,7 @@ import FadeIn from "@/components/ui/FadeIn";
 
 export default function QuoteDesarrollo() {
   return (
-    <section className="py-20 lg:min-h-screen px-6 flex flex-col items-center justify-center overflow-hidden">
+    <section className="py-[100px] px-6 flex flex-col items-center justify-center overflow-hidden">
       <FadeIn>
         <div className="max-w-[1215px] w-full text-center flex flex-col gap-5">
           <p className="text-[clamp(24px,5vw,64px)] font-black leading-[1.1] text-[#01072a]">

@@ -2,7 +2,7 @@ import FadeIn from "@/components/ui/FadeIn";
 
 export default function CulturaTec() {
   return (
-    <section className="py-20 px-4 sm:px-6">
+    <section className="py-[100px] px-4 sm:px-6">
       <FadeIn>
       <div className="max-w-[1320px] mx-auto flex flex-col items-center gap-5 text-center max-w-[1096px]">
         <span className="inline-flex bg-[#ffc000] text-[#212121] text-base px-4 py-2 rounded-full">

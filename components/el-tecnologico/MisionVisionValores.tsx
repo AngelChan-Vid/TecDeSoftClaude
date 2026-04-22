@@ -60,7 +60,7 @@ function ValorColumn({ colIndex, className }: { colIndex: number; className?: st
 
 export default function MisionVisionValores() {
   return (
-    <section className="py-20 lg:min-h-screen px-6 sm:px-24 flex flex-col justify-center">
+    <section className="py-[100px] px-6 sm:px-24 flex flex-col justify-center">
       <div className="max-w-[1320px] mx-auto flex flex-col gap-20">
 
         {/* Misión + Visión — two equal cards side by side */}

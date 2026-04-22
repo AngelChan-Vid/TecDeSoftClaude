@@ -22,7 +22,7 @@ import FadeIn from "@/components/ui/FadeIn";
 
 export default function Carreras() {
   return (
-    <section className="py-20 lg:min-h-screen px-4 sm:px-6 flex flex-col justify-center">
+    <section className="py-[100px] px-4 sm:px-6 flex flex-col justify-center">
       <FadeIn>
       <div
         className="max-w-[1320px] mx-auto rounded-[32px] sm:rounded-[48px] p-6 sm:p-8 lg:p-10 flex flex-col gap-8 lg:gap-10 items-center"

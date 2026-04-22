@@ -61,7 +61,7 @@ function FAQItem({ q, a }: { q: string; a: string }) {
 
 export default function FichaTecnica() {
   return (
-    <section className="py-20 lg:min-h-screen px-6 flex flex-col justify-center">
+    <section className="py-[100px] px-6 flex flex-col justify-center">
       <FadeIn>
         <div className="max-w-[1320px] mx-auto flex flex-col lg:flex-row gap-16">
 

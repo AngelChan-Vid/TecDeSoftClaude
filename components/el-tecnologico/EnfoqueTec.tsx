@@ -2,7 +2,7 @@ import FadeIn from "@/components/ui/FadeIn";
 
 export default function EnfoqueTec() {
   return (
-    <section id="enfoque" className="py-20 lg:min-h-screen px-4 sm:px-6 flex flex-col justify-center">
+    <section id="enfoque" className="py-[100px] px-4 sm:px-6 flex flex-col justify-center">
       <FadeIn>
       <div className="max-w-[1320px] mx-auto flex flex-col md:flex-row items-center gap-10 lg:gap-16">
 

@@ -32,7 +32,7 @@ export default function FormTec() {
   const labelClass = "block text-sm font-semibold text-[#212121] mb-1";
 
   return (
-    <section className="py-20 lg:min-h-screen px-4 sm:px-6 flex flex-col justify-center" id="solicita-info">
+    <section className="py-[100px] px-4 sm:px-6 flex flex-col justify-center" id="solicita-info">
       <FadeIn>
       <div className="max-w-[1320px] mx-auto flex flex-col items-center gap-10">
         {/* Title */}

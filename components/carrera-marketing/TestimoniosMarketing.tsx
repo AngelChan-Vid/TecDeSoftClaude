@@ -79,7 +79,7 @@ function MarqueeRow({ data, reverse = false, speed = 30 }: { data: TestimonialT[
 
 export default function TestimoniosMarketing() {
   return (
-    <section className="py-20 lg:min-h-screen flex flex-col justify-center gap-12 overflow-hidden">
+    <section className="py-[100px] flex flex-col justify-center gap-12 overflow-hidden">
       <style>{`
         @keyframes marqueeScroll {
           0% { transform: translateX(0%); }

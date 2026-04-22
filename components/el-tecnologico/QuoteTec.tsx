@@ -2,7 +2,7 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 
 export default function QuoteTec() {
   return (
-    <section className="py-24 lg:min-h-screen px-6 sm:px-10 flex flex-col items-center justify-center gap-10">
+    <section className="py-[100px] px-6 sm:px-10 flex flex-col items-center justify-center gap-10">
       <img
         src="/el-tecnologico/logo-color.png"
         alt="Tecnológico de Software"

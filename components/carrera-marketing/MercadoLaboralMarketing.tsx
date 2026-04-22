@@ -37,7 +37,7 @@ function TagCloud({ items }: { items: { label: string; color: string }[] }) {
 
 export default function MercadoLaboralMarketing() {
   return (
-    <section className="py-20 lg:min-h-screen px-6 flex flex-col justify-center">
+    <section className="py-[100px] px-6 flex flex-col justify-center">
       <FadeIn>
         <div className="max-w-[1320px] mx-auto flex flex-col gap-10">
           <h2 className="text-[clamp(40px,5vw,64px)] font-black leading-[1.1] text-[#00aeea] text-center">
