@@ -1,20 +1,25 @@
 import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
+import HeroBecas from "@/components/becas/HeroBecas";
+import TiposBecas from "@/components/becas/TiposBecas";
+import ProcesoBeca from "@/components/becas/ProcesoBeca";
+import ContactoCTABecas from "@/components/becas/ContactoCTABecas";
 
 export const metadata = {
-  title: "Becas | Tecnológico de Software",
-  description: "Programa de becas académicas y socioeconómicas de hasta el 60%.",
+  title: "Becas y Costos | Tecnológico de Software",
+  description:
+    "Conoce nuestro programa de becas Académicas y Socioeconómicas y los costos 2025 de las carreras con Triple Titulación en el Tecnológico de Software.",
 };
 
 export default function BecasPage() {
   return (
     <main className="bg-[#eeeeee] min-h-screen">
       <Header />
-      <section className="pt-[130px] px-6 py-20">
-        <div className="max-w-[1320px] mx-auto">
-          <h1 className="text-[clamp(40px,5vw,64px)] font-black text-[#00aeea]">Becas</h1>
-          <p className="mt-4 text-xl text-[#212121]">Contenido de becas próximamente.</p>
-        </div>
-      </section>
+      <HeroBecas />
+      <TiposBecas />
+      <ProcesoBeca />
+      <ContactoCTABecas />
+      <Footer />
     </main>
   );
 }

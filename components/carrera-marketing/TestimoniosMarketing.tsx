@@ -52,7 +52,7 @@ const row2: TestimonialT[] = [
 ];
 
 const Card = ({ t }: { t: TestimonialT }) => (
-  <div className="mx-3 p-6 rounded-[20px] w-[320px] shrink-0 bg-white shadow-[10px_10px_30px_0px_rgba(189,189,189,0.3),-10px_-10px_30px_0px_#f5f5f5] flex flex-col gap-4">
+  <div className="mx-3 p-5 rounded-[20px] w-[240px] sm:w-[320px] sm:p-6 shrink-0 bg-white shadow-[10px_10px_30px_0px_rgba(189,189,189,0.3),-10px_-10px_30px_0px_#f5f5f5] flex flex-col gap-4">
     <p className="text-[15px] text-[#212121] leading-relaxed flex-1">"{t.quote}"</p>
     <div className="flex flex-col gap-[2px] border-t border-[#eeeeee] pt-4">
       <p className="text-[15px] font-bold text-[#01072a]">{t.name}</p>

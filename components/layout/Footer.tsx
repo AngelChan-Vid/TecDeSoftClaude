@@ -168,9 +168,9 @@ export default function Footer() {
         <div className="max-w-[1320px] mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-white/40 text-sm">
           <p>© 2026 Tecnológico de Software. Todos los derechos reservados.</p>
           <div className="flex items-center gap-4">
-            <a href="#" className="hover:text-white/70 transition-colors">Aviso de privacidad</a>
+            <Link href="/aviso-de-privacidad" className="hover:text-white/70 transition-colors">Aviso de privacidad</Link>
             <span>·</span>
-            <a href="#" className="hover:text-white/70 transition-colors">Aviso de privacidad estudiantil</a>
+            <Link href="/aviso-de-privacidad-estudiantil" className="hover:text-white/70 transition-colors">Aviso de privacidad estudiantil</Link>
           </div>
         </div>
       </div>
