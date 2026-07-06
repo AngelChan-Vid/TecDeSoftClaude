@@ -1,0 +1,877 @@
+<title>TecDeSw — Guía del Equipo</title>
+<style>
+  :root {
+    --navy: #01072a;
+    --navy-mid: #0a1a4a;
+    --cyan: #00aeea;
+    --cyan-dim: rgba(0,174,234,0.12);
+    --yellow: #ffc000;
+    --yellow-dim: rgba(255,192,0,0.12);
+    --red-dim: rgba(239,68,68,0.12);
+    --red: #ef4444;
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --surface2: #eef1f8;
+    --border: #dde2f0;
+    --text: #0d1530;
+    --text-soft: #4a5580;
+    --text-muted: #8892b0;
+    --code-bg: #1a2244;
+    --code-text: #a8d8f0;
+    --tab-active: var(--cyan);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #070d26;
+      --surface: #0f1a3d;
+      --surface2: #162050;
+      --border: #1e2d5a;
+      --text: #e8edf8;
+      --text-soft: #8899cc;
+      --text-muted: #4a5a88;
+      --code-bg: #060e24;
+      --code-text: #7dd3f0;
+    }
+  }
+
+  :root[data-theme="light"] {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --surface2: #eef1f8;
+    --border: #dde2f0;
+    --text: #0d1530;
+    --text-soft: #4a5580;
+    --text-muted: #8892b0;
+    --code-bg: #1a2244;
+    --code-text: #a8d8f0;
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #070d26;
+    --surface: #0f1a3d;
+    --surface2: #162050;
+    --border: #1e2d5a;
+    --text: #e8edf8;
+    --text-soft: #8899cc;
+    --text-muted: #4a5a88;
+    --code-bg: #060e24;
+    --code-text: #7dd3f0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  .header {
+    background: var(--navy);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 2px solid var(--cyan);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-mark {
+    width: 36px;
+    height: 36px;
+    background: var(--cyan);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 15px;
+    color: var(--navy);
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
+  }
+
+  .header-title {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+
+  .header-sub {
+    color: rgba(255,255,255,0.45);
+    font-size: 12px;
+    margin-top: 1px;
+  }
+
+  .badge {
+    background: var(--yellow-dim);
+    color: var(--yellow);
+    border: 1px solid rgba(255,192,0,0.3);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 100px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  /* Tabs */
+  .tabs {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab {
+    padding: 14px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-soft);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    transition: color 0.15s, border-color 0.15s;
+    outline: none;
+  }
+  .tab:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+  .tab.active {
+    color: var(--cyan);
+    border-bottom-color: var(--cyan);
+  }
+  .tab:hover:not(.active) { color: var(--text); }
+
+  /* Content */
+  .content {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 28px 24px 60px;
+  }
+
+  .panel { display: none; }
+  .panel.active { display: flex; flex-direction: column; gap: 20px; }
+
+  /* Card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .card-header {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface2);
+  }
+
+  .card-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  .card-icon.cyan { background: var(--cyan-dim); color: var(--cyan); }
+  .card-icon.yellow { background: var(--yellow-dim); color: var(--yellow); }
+  .card-icon.red { background: var(--red-dim); color: var(--red); }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.1px;
+  }
+
+  .card-body { padding: 16px 18px; }
+
+  /* Code block */
+  .code-block {
+    background: var(--code-bg);
+    border-radius: 8px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    position: relative;
+  }
+
+  .code-block code {
+    font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+    font-size: 12.5px;
+    line-height: 1.8;
+    color: var(--code-text);
+    white-space: pre;
+    display: block;
+  }
+
+  .code-block .comment { color: rgba(168,216,240,0.4); }
+  .code-block .cmd { color: #7dd3f0; }
+  .code-block .flag { color: #c4b5fd; }
+  .code-block .str { color: #86efac; }
+  .code-block .warn { color: var(--yellow); }
+
+  /* Inline code */
+  code.inline {
+    font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+    font-size: 12px;
+    background: var(--surface2);
+    color: var(--cyan);
+    padding: 1px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+
+  /* Step list */
+  .step-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .step {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--cyan-dim);
+    border: 1px solid rgba(0,174,234,0.3);
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .step-content { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+  .step-label { font-size: 13px; font-weight: 600; color: var(--text); }
+  .step-desc { font-size: 12.5px; color: var(--text-soft); line-height: 1.5; }
+
+  /* Table */
+  .ref-table { width: 100%; border-collapse: collapse; }
+  .ref-table th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--text-muted);
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+  }
+  .ref-table td {
+    padding: 10px 12px;
+    font-size: 12.5px;
+    color: var(--text-soft);
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .ref-table tr:last-child td { border-bottom: none; }
+  .ref-table td:first-child { font-weight: 600; color: var(--text); white-space: nowrap; }
+  .ref-table tr:hover td { background: var(--surface2); }
+
+  /* Route table */
+  .route { font-family: ui-monospace, monospace; font-size: 12px; color: var(--cyan); }
+  .file-path { font-family: ui-monospace, monospace; font-size: 11.5px; color: var(--text-muted); }
+
+  /* Warning box */
+  .warn-box {
+    background: var(--red-dim);
+    border: 1px solid rgba(239,68,68,0.25);
+    border-radius: 8px;
+    padding: 12px 14px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .warn-box .icon { color: var(--red); font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+  .warn-box p { font-size: 12.5px; color: var(--text); line-height: 1.5; }
+  .warn-box strong { color: var(--red); }
+
+  .tip-box {
+    background: var(--cyan-dim);
+    border: 1px solid rgba(0,174,234,0.2);
+    border-radius: 8px;
+    padding: 12px 14px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .tip-box .icon { color: var(--cyan); font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+  .tip-box p { font-size: 12.5px; color: var(--text); line-height: 1.5; }
+
+  /* Color swatches */
+  .swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+  .swatch {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    flex: 1;
+    min-width: 160px;
+  }
+  .swatch-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .swatch-info { display: flex; flex-direction: column; gap: 1px; }
+  .swatch-name { font-size: 12px; font-weight: 600; color: var(--text); }
+  .swatch-hex { font-family: ui-monospace, monospace; font-size: 11px; color: var(--text-muted); }
+
+  /* Checklist */
+  .checklist { display: flex; flex-direction: column; gap: 8px; }
+  .check-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 12.5px;
+    color: var(--text-soft);
+    line-height: 1.5;
+  }
+  .check-item::before {
+    content: "□";
+    color: var(--cyan);
+    font-size: 14px;
+    flex-shrink: 0;
+    line-height: 1.3;
+  }
+
+  /* Section label */
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  p { font-size: 13px; color: var(--text-soft); line-height: 1.6; }
+
+  /* Git command quick ref */
+  .git-grid { display: flex; flex-direction: column; gap: 6px; }
+  .git-row {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+  }
+  .git-cmd {
+    font-family: ui-monospace, monospace;
+    font-size: 12px;
+    color: var(--cyan);
+    min-width: 240px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .git-desc { font-size: 12px; color: var(--text-soft); }
+
+  @media (max-width: 600px) {
+    .header { padding: 16px; }
+    .content { padding: 20px 16px 48px; }
+    .git-cmd { min-width: 0; }
+    .git-row { flex-direction: column; gap: 3px; }
+    .swatch { min-width: 130px; }
+  }
+</style>
+
+<div class="header">
+  <div class="header-left">
+    <div class="logo-mark">TS</div>
+    <div>
+      <div class="header-title">TecDeSw — Guía del Equipo</div>
+      <div class="header-sub">Tecnológico de Software · Vid Ventures</div>
+    </div>
+  </div>
+  <div class="badge">Dev Reference</div>
+</div>
+
+<div class="tabs" role="tablist">
+  <button class="tab active" onclick="switchTab('setup')" role="tab">⚡ Setup inicial</button>
+  <button class="tab" onclick="switchTab('git')" role="tab">🔀 Git</button>
+  <button class="tab" onclick="switchTab('paginas')" role="tab">📄 Páginas</button>
+  <button class="tab" onclick="switchTab('convenciones')" role="tab">🎨 Convenciones</button>
+  <button class="tab" onclick="switchTab('nueva-pagina')" role="tab">✦ Nueva página</button>
+</div>
+
+<div class="content">
+
+  <!-- SETUP -->
+  <div id="panel-setup" class="panel active">
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon cyan">①</div>
+        <span class="card-title">Clonar y arrancar</span>
+      </div>
+      <div class="card-body" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="step-list">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <div class="step-label">Clonar el repositorio</div>
+              <div class="code-block"><code><span class="cmd">git clone</span> <span class="str">https://github.com/AngelChan-Vid/TecDeSoftClaude.git</span>
+<span class="cmd">cd</span> TecDeSoftClaude</code></div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <div class="step-label">Instalar dependencias</div>
+              <div class="code-block"><code><span class="cmd">npm install</span></code></div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <div class="step-label">Correr el servidor local</div>
+              <div class="code-block"><code><span class="cmd">npm run dev</span>
+<span class="comment"># → Abre http://localhost:3000</span></code></div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <div class="step-label">Abrir en VS Code con Claude Code</div>
+              <div class="step-desc">Abre la carpeta del proyecto en VS Code. Claude Code ya tiene el contexto completo del proyecto en <code class="inline">CLAUDE.md</code> — no necesitas explicarle nada al empezar.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon cyan">⌘</div>
+        <span class="card-title">Comandos del proyecto</span>
+      </div>
+      <div class="card-body">
+        <div class="code-block"><code><span class="cmd">npm run dev</span>       <span class="comment"># Dev server local → localhost:3000</span>
+<span class="cmd">npm run build</span>     <span class="comment"># Build Next.js (detecta errores TypeScript)</span>
+<span class="cmd">npm run preview</span>   <span class="comment"># Simula Cloudflare localmente</span>
+<span class="warn">npm run deploy</span>    <span class="comment"># ⚠ Despliega a producción — coordinar antes</span></code></div>
+      </div>
+    </div>
+
+    <div class="warn-box">
+      <div class="icon">⚠</div>
+      <p><strong>No ejecutes <code class="inline">npm run deploy</code></strong> sin coordinarlo con Angel — despliega directo a producción en Cloudflare.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon cyan">◈</div>
+        <span class="card-title">Stack del proyecto</span>
+      </div>
+      <div class="card-body">
+        <table class="ref-table">
+          <tr><th>Capa</th><th>Tecnología</th></tr>
+          <tr><td>Framework</td><td>Next.js 16 (App Router)</td></tr>
+          <tr><td>UI</td><td>React 19, Tailwind CSS 3</td></tr>
+          <tr><td>Componentes</td><td>Radix UI, Lucide React, clsx</td></tr>
+          <tr><td>Animación</td><td>GSAP 3, Three.js</td></tr>
+          <tr><td>Deploy</td><td>Cloudflare Workers via OpenNext</td></tr>
+          <tr><td>Formularios</td><td>HubSpot Forms API v3</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- GIT -->
+  <div id="panel-git" class="panel">
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon cyan">↓</div>
+        <span class="card-title">Antes de empezar a trabajar — traer últimos cambios</span>
+      </div>
+      <div class="card-body">
+        <div class="code-block"><code><span class="cmd">git pull origin main</span></code></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon cyan">↑</div>
+        <span class="card-title">Guardar y subir cambios</span>
+      </div>
+      <div class="card-body" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="step-list">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <div class="step-label">Ver qué cambiaste</div>
+              <div class="code-block"><code><span class="cmd">git status</span>           <span class="comment"># archivos modificados</span>
+<span class="cmd">git diff</span>             <span class="comment"># cambios en detalle</span></code></div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <div class="step-label">Agregar archivos específicos</div>
+              <div class="code-block"><code><span class="cmd">git add</span> app/mi-pagina/page.tsx components/mi-pagina/Hero.tsx
+<span class="comment"># Agregar por nombre, nunca "git add ." o "git add -A"</span></code></div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <div class="step-label">Crear el commit</div>
+              <div class="code-block"><code><span class="cmd">git commit</span> <span class="flag">-m</span> <span class="str">"Add landing page campaña de verano"</span></code></div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <div class="step-label">Subir al repositorio</div>
+              <div class="code-block"><code><span class="cmd">git push origin main</span></code></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon yellow">⚡</div>
+        <span class="card-title">Referencia rápida</span>
+      </div>
+      <div class="card-body">
+        <div class="git-grid">
+          <div class="git-row"><span class="git-cmd">git status</span><span class="git-desc">Ver archivos modificados</span></div>
+          <div class="git-row"><span class="git-cmd">git diff</span><span class="git-desc">Ver cambios en detalle</span></div>
+          <div class="git-row"><span class="git-cmd">git pull origin main</span><span class="git-desc">Traer últimos cambios del repo</span></div>
+          <div class="git-row"><span class="git-cmd">git add ruta/archivo.tsx</span><span class="git-desc">Agregar archivo al commit</span></div>
+          <div class="git-row"><span class="git-cmd">git commit -m "mensaje"</span><span class="git-desc">Crear commit con descripción</span></div>
+          <div class="git-row"><span class="git-cmd">git push origin main</span><span class="git-desc">Subir cambios a GitHub</span></div>
+          <div class="git-row"><span class="git-cmd">git log --oneline -10</span><span class="git-desc">Ver últimos 10 commits</span></div>
+          <div class="git-row"><span class="git-cmd">git restore archivo.tsx</span><span class="git-desc">Deshacer cambios sin commit</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon cyan">⑂</div>
+        <span class="card-title">Ramas — para cambios grandes</span>
+      </div>
+      <div class="card-body" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="code-block"><code><span class="comment"># Crear rama nueva</span>
+<span class="cmd">git checkout</span> <span class="flag">-b</span> feature/landing-verano
+
+<span class="comment"># Trabajar, hacer commits normalmente...</span>
+
+<span class="comment"># Subir la rama</span>
+<span class="cmd">git push origin</span> feature/landing-verano
+
+<span class="comment"># Cuando esté listo — avisar a Angel para merge a main</span></code></div>
+      </div>
+    </div>
+
+    <div class="warn-box">
+      <div class="icon">⚠</div>
+      <p><strong>Nunca uses <code class="inline">git add .</code> o <code class="inline">git add -A</code></strong> — puede incluir archivos generados (<code class="inline">tsconfig.tsbuildinfo</code>, <code class="inline">.next/</code>) o credenciales. Siempre agrega archivos por nombre.</p>
+    </div>
+
+  </div>
+
+  <!-- PÁGINAS -->
+  <div id="panel-paginas" class="panel">
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon cyan">◫</div>
+        <span class="card-title">Páginas existentes</span>
+      </div>
+      <div class="card-body">
+        <table class="ref-table">
+          <tr><th>Ruta</th><th>Descripción</th></tr>
+          <tr><td><span class="route">/</span></td><td>Home principal</td></tr>
+          <tr><td><span class="route">/carrera-desarrollo</span></td><td>Carrera Desarrollo de Software</td></tr>
+          <tr><td><span class="route">/carrera-marketing</span></td><td>Carrera Marketing Digital</td></tr>
+          <tr><td><span class="route">/el-tecnologico</span></td><td>Página institucional</td></tr>
+          <tr><td><span class="route">/admisiones</span></td><td>Proceso de admisión</td></tr>
+          <tr><td><span class="route">/becas</span></td><td>Becas y costos</td></tr>
+          <tr><td><span class="route">/contacto</span></td><td>Formulario de contacto</td></tr>
+          <tr><td><span class="route">/aviso-de-privacidad</span></td><td>Aviso legal (no indexada)</td></tr>
+          <tr><td><span class="route">/aviso-de-privacidad-estudiantil</span></td><td>Aviso legal estudiantil (no indexada)</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon cyan">⊞</div>
+        <span class="card-title">Estructura de componentes</span>
+      </div>
+      <div class="card-body">
+        <div class="code-block"><code>components/
+├── layout/
+│   ├── Header.tsx          <span class="comment"># Nav fija, dropdowns, menú móvil</span>
+│   └── Footer.tsx          <span class="comment"># Footer completo</span>
+├── ui/
+│   ├── FadeIn.tsx          <span class="comment"># Animación de entrada (reutilizable)</span>
+│   ├── ContactInfoCard.tsx <span class="comment"># Tarjeta de contacto compartida</span>
+│   ├── ColorBends.tsx      <span class="comment"># Fondo 3D con Three.js</span>
+│   └── FloatingMenu.tsx    <span class="comment"># Botón flotante WhatsApp</span>
+├── home/                   <span class="comment"># Secciones de la home</span>
+├── carrera-desarrollo/     <span class="comment"># Secciones carrera desarrollo</span>
+├── carrera-marketing/      <span class="comment"># Secciones carrera marketing</span>
+├── el-tecnologico/         <span class="comment"># Secciones página institucional</span>
+├── admisiones/             <span class="comment"># Secciones admisiones</span>
+└── becas/                  <span class="comment"># Secciones becas</span></code></div>
+        <div style="margin-top:12px;">
+          <div class="tip-box">
+            <div class="icon">ℹ</div>
+            <p>Cada <code class="inline">app/[ruta]/page.tsx</code> importa <code class="inline">Header</code>, sus secciones en orden vertical, y <code class="inline">Footer</code>. Las secciones viven en <code class="inline">components/[ruta]/</code>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon cyan">◈</div>
+        <span class="card-title">Assets e imágenes</span>
+      </div>
+      <div class="card-body">
+        <table class="ref-table">
+          <tr><th>Carpeta</th><th>Contenido</th></tr>
+          <tr><td><code class="inline">public/shared/</code></td><td>Logo y assets globales</td></tr>
+          <tr><td><code class="inline">public/home/</code></td><td>Imágenes de la home</td></tr>
+          <tr><td><code class="inline">public/carrera-desarrollo/</code></td><td>Imágenes carrera desarrollo</td></tr>
+          <tr><td><code class="inline">public/carrera-marketing/</code></td><td>Imágenes carrera marketing</td></tr>
+          <tr><td><code class="inline">public/el-tecnologico/</code></td><td>Imágenes página institucional</td></tr>
+        </table>
+        <div style="margin-top:10px;font-size:12.5px;color:var(--text-soft);">Formato preferido: <code class="inline">.webp</code> para fotos · <code class="inline">.png</code> para logos con transparencia</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CONVENCIONES -->
+  <div id="panel-convenciones" class="panel">
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon cyan">◉</div>
+        <span class="card-title">Colores de marca</span>
+      </div>
+      <div class="card-body">
+        <div class="swatches">
+          <div class="swatch"><div class="swatch-dot" style="background:#01072a;border:1px solid rgba(255,255,255,0.15);"></div><div class="swatch-info"><span class="swatch-name">Navy</span><span class="swatch-hex">#01072a</span></div></div>
+          <div class="swatch"><div class="swatch-dot" style="background:#033568;"></div><div class="swatch-info"><span class="swatch-name">Navy hover</span><span class="swatch-hex">#033568</span></div></div>
+          <div class="swatch"><div class="swatch-dot" style="background:#00aeea;"></div><div class="swatch-info"><span class="swatch-name">Cyan</span><span class="swatch-hex">#00aeea</span></div></div>
+          <div class="swatch"><div class="swatch-dot" style="background:#ffc000;"></div><div class="swatch-info"><span class="swatch-name">Amarillo</span><span class="swatch-hex">#ffc000</span></div></div>
+          <div class="swatch"><div class="swatch-dot" style="background:#f0f0f0;border:1px solid #ddd;"></div><div class="swatch-info"><span class="swatch-name">Fondo</span><span class="swatch-hex">#f0f0f0</span></div></div>
+          <div class="swatch"><div class="swatch-dot" style="background:#212121;"></div><div class="swatch-info"><span class="swatch-name">Texto</span><span class="swatch-hex">#212121</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon cyan">≡</div>
+        <span class="card-title">Reglas de estilos</span>
+      </div>
+      <div class="card-body">
+        <table class="ref-table">
+          <tr><th>Elemento</th><th>Valor estándar</th></tr>
+          <tr><td>Espaciado secciones</td><td><code class="inline">py-[100px]</code></td></tr>
+          <tr><td>Contenedor máx.</td><td><code class="inline">max-w-[1320px] mx-auto px-6</code></td></tr>
+          <tr><td>Tipografía responsive</td><td><code class="inline">text-[clamp(Xpx, Yvw, Zpx)]</code></td></tr>
+          <tr><td>Border radius tarjetas</td><td><code class="inline">rounded-[24px]</code> o <code class="inline">rounded-[32px]</code></td></tr>
+          <tr><td>Animación entrada</td><td>Envolver en <code class="inline">&lt;FadeIn&gt;</code></td></tr>
+          <tr><td>Links externos</td><td><code class="inline">target="_blank" rel="noopener noreferrer"</code></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon cyan">⊕</div>
+        <span class="card-title">HubSpot — Formularios</span>
+      </div>
+      <div class="card-body">
+        <div class="code-block"><code><span class="comment">// IDs para el formulario de contacto estándar</span>
+portalId: <span class="str">"23547754"</span>
+formId:   <span class="str">"16cf9c42-c6cd-4bc0-a070-06ae989a7202"</span>
+
+<span class="comment">// Campos estándar</span>
+firstname · lastname · phone · email
+carrera_de_interes
+que_ano_de_preparatoria_estas_cursando_</code></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon yellow">⚡</div>
+        <span class="card-title">Reglas importantes</span>
+      </div>
+      <div class="card-body" style="display:flex;flex-direction:column;gap:8px;">
+        <div class="check-item">Solo Tailwind CSS — no CSS Modules, no styled-components.</div>
+        <div class="check-item">Componentes con hooks o eventos: agregar <code class="inline">"use client"</code> al inicio.</div>
+        <div class="check-item">No usar <code class="inline">min-h-screen</code> en secciones de móvil — rompe el espaciado.</div>
+        <div class="check-item">Imágenes con ruta absoluta desde <code class="inline">public/</code>: <code class="inline">/home/hero.png</code></div>
+        <div class="check-item">No modificar <code class="inline">wrangler.jsonc</code> sin coordinarlo con Angel.</div>
+        <div class="check-item">El texto del sitio está documentado en <code class="inline">CONTENIDO_SITIO.md</code>.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- NUEVA PÁGINA -->
+  <div id="panel-nueva-pagina" class="panel">
+
+    <div class="tip-box">
+      <div class="icon">ℹ</div>
+      <p>Sigue estos pasos en orden para crear cualquier nueva landing page o sección. Claude Code en VS Code puede hacer todo esto automáticamente si le describes la página.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon cyan">⊞</div>
+        <span class="card-title">Checklist — nueva página</span>
+      </div>
+      <div class="card-body">
+        <div class="step-list">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <div class="step-label">Crear el archivo de página</div>
+              <div class="code-block"><code>app/mi-pagina/page.tsx</code></div>
+              <div class="step-desc">Importa <code class="inline">Header</code>, los componentes de sección, y <code class="inline">Footer</code>.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <div class="step-label">Crear carpeta de componentes</div>
+              <div class="code-block"><code>components/mi-pagina/
+├── HeroMiPagina.tsx
+├── SeccionA.tsx
+└── SeccionB.tsx</code></div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <div class="step-label">Si tiene hero con clip-path animado</div>
+              <div class="step-desc">Copiar el patrón de <code class="inline">components/becas/HeroBecas.tsx</code> o <code class="inline">components/admisiones/HeroAdmisiones.tsx</code>.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <div class="step-label">Si la página va en la navegación</div>
+              <div class="step-desc">Agregar la ruta en <code class="inline">components/layout/Header.tsx</code> y <code class="inline">components/layout/Footer.tsx</code>.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">5</div>
+            <div class="step-content">
+              <div class="step-label">Si es página de campaña (no indexar)</div>
+              <div class="code-block"><code><span class="comment">// En app/mi-pagina/page.tsx</span>
+<span class="cmd">export const</span> metadata = {
+  robots: { index: <span class="warn">false</span>, follow: <span class="warn">false</span> }
+};</code></div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">6</div>
+            <div class="step-content">
+              <div class="step-label">Agregar assets en la carpeta correcta</div>
+              <div class="code-block"><code>public/mi-pagina/hero.webp
+public/mi-pagina/imagen-secundaria.webp</code></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon cyan">◈</div>
+        <span class="card-title">Template mínimo de página</span>
+      </div>
+      <div class="card-body">
+        <div class="code-block"><code><span class="comment">// app/mi-pagina/page.tsx</span>
+<span class="cmd">import</span> Header <span class="cmd">from</span> <span class="str">"@/components/layout/Header"</span>;
+<span class="cmd">import</span> Footer <span class="cmd">from</span> <span class="str">"@/components/layout/Footer"</span>;
+<span class="cmd">import</span> HeroMiPagina <span class="cmd">from</span> <span class="str">"@/components/mi-pagina/HeroMiPagina"</span>;
+<span class="cmd">import</span> SeccionA <span class="cmd">from</span> <span class="str">"@/components/mi-pagina/SeccionA"</span>;
+
+<span class="cmd">export const</span> metadata = {
+  title: <span class="str">"Mi Página | Tecnológico de Software"</span>,
+};
+
+<span class="cmd">export default function</span> MiPagina() {
+  <span class="cmd">return</span> (
+    &lt;main&gt;
+      &lt;Header /&gt;
+      &lt;HeroMiPagina /&gt;
+      &lt;SeccionA /&gt;
+      &lt;Footer /&gt;
+    &lt;/main&gt;
+  );
+}</code></div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  function switchTab(name) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+    document.getElementById('panel-' + name).classList.add('active');
+  }
+</script>
