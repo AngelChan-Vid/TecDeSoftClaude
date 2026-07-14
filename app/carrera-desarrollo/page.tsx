@@ -1,16 +1,14 @@
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import HeroDesarrollo from "@/components/carrera-desarrollo/HeroDesarrollo";
-import PorQueDesarrollo from "@/components/carrera-desarrollo/PorQueDesarrollo";
-import QueAprendes from "@/components/carrera-desarrollo/QueAprendes";
 import RutaTitulacion from "@/components/carrera-desarrollo/RutaTitulacion";
-import MercadoLaboral from "@/components/carrera-desarrollo/MercadoLaboral";
-import QuoteDesarrollo from "@/components/carrera-desarrollo/QuoteDesarrollo";
-import VidaTec from "@/components/carrera-desarrollo/VidaTec";
-import Becas from "@/components/home/Becas";
-import Testimoniales from "@/components/carrera-desarrollo/Testimoniales";
-import CTADesarrollo from "@/components/carrera-desarrollo/CTADesarrollo";
-import FichaTecnica from "@/components/carrera-desarrollo/FichaTecnica";
+import Duracion from "@/components/carrera-desarrollo/Duracion";
+import PerfilObjetivo from "@/components/carrera-desarrollo/PerfilObjetivo";
+import ComunidadCarousel from "@/components/carrera-desarrollo/ComunidadCarousel";
+import TestimoniosCarousel from "@/components/carrera-desarrollo/TestimoniosCarousel";
+import AliadosCarousel from "@/components/carrera-desarrollo/AliadosCarousel";
+import BecasBanner from "@/components/carrera-desarrollo/BecasBanner";
+import RegistroFinal from "@/components/carrera-desarrollo/RegistroFinal";
 
 export const metadata = {
   title: "Desarrollo de Software y Negocios Digitales | Tecnológico de Software",
@@ -23,16 +21,14 @@ export default function CarreraDesarrolloPage() {
     <main className="bg-[#eeeeee] min-h-screen">
       <Header />
       <HeroDesarrollo />
-      <PorQueDesarrollo />
-      <QueAprendes />
       <RutaTitulacion />
-      <MercadoLaboral />
-      <QuoteDesarrollo />
-      <VidaTec />
-      <Becas />
-      <Testimoniales />
-      <CTADesarrollo />
-      <FichaTecnica />
+      <Duracion />
+      <PerfilObjetivo />
+      <ComunidadCarousel />
+      <TestimoniosCarousel />
+      <AliadosCarousel />
+      <BecasBanner />
+      <RegistroFinal />
 
       <Footer />
     </main>

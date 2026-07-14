@@ -20,6 +20,7 @@ const carreras = [
 const admisionLinks = [
   { label: "Admisiones", href: "/admisiones", image: "" },
   { label: "Becas y costos", href: "/becas", image: "" },
+  { label: "Open House", href: "/open-house", image: "" },
 ];
 
 export default function Header() {

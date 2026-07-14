@@ -1,16 +1,14 @@
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import HeroMarketing from "@/components/carrera-marketing/HeroMarketing";
-import PorQueMarketing from "@/components/carrera-marketing/PorQueMarketing";
-import QueAprendesMarketing from "@/components/carrera-marketing/QueAprendesMarketing";
 import RutaTitulacionMarketing from "@/components/carrera-marketing/RutaTitulacionMarketing";
-import MercadoLaboralMarketing from "@/components/carrera-marketing/MercadoLaboralMarketing";
-import QuoteMarketing from "@/components/carrera-marketing/QuoteMarketing";
-import VidaTecMarketing from "@/components/carrera-marketing/VidaTecMarketing";
-import Becas from "@/components/home/Becas";
-import TestimoniosMarketing from "@/components/carrera-marketing/TestimoniosMarketing";
-import CTAMarketing from "@/components/carrera-marketing/CTAMarketing";
-import FichaTecnicaMarketing from "@/components/carrera-marketing/FichaTecnicaMarketing";
+import DuracionMarketing from "@/components/carrera-marketing/DuracionMarketing";
+import PerfilObjetivoMarketing from "@/components/carrera-marketing/PerfilObjetivoMarketing";
+import ComunidadCarouselMarketing from "@/components/carrera-marketing/ComunidadCarouselMarketing";
+import TestimoniosCarouselMarketing from "@/components/carrera-marketing/TestimoniosCarouselMarketing";
+import AliadosCarouselMarketing from "@/components/carrera-marketing/AliadosCarouselMarketing";
+import BecasBannerMarketing from "@/components/carrera-marketing/BecasBannerMarketing";
+import RegistroFinalMarketing from "@/components/carrera-marketing/RegistroFinalMarketing";
 
 export const metadata = {
   title: "Marketing Digital, Comunicación y Diseño | Tecnológico de Software",
@@ -23,16 +21,14 @@ export default function CarreraMarketingPage() {
     <main className="bg-[#eeeeee] min-h-screen">
       <Header />
       <HeroMarketing />
-      <PorQueMarketing />
-      <QueAprendesMarketing />
       <RutaTitulacionMarketing />
-      <MercadoLaboralMarketing />
-      <QuoteMarketing />
-      <VidaTecMarketing />
-      <Becas />
-      <TestimoniosMarketing />
-      <CTAMarketing />
-      <FichaTecnicaMarketing />
+      <DuracionMarketing />
+      <PerfilObjetivoMarketing />
+      <ComunidadCarouselMarketing />
+      <TestimoniosCarouselMarketing />
+      <AliadosCarouselMarketing />
+      <BecasBannerMarketing />
+      <RegistroFinalMarketing />
 
       <Footer />
     </main>
