@@ -10,47 +10,47 @@ const slides = [
   {
     logo: "/home/Medios-1.webp",
     description: "\"Educación de vanguardia y oportunidades sin precedentes en la región\"",
-    url: "#",
+    url: "https://www.facebook.com/DiariodeYucatan/videos/1391791984721486/?extid=WA-UNK-UNK-UNK-AN_GK0T-GK1C&mibextid=irwG9G",
   },
   {
     logo: "/home/Medios-2.webp",
     description: "\"El Tecnológico de Software forma a los ingenieros que México necesita\"",
-    url: "#",
+    url: "https://www.youtube.com/watch?v=eHvBeJ63W2k",
   },
   {
     logo: "/home/Medios-3.webp",
     description: "\"Una propuesta educativa que rompe esquemas en el sector tecnológico\"",
-    url: "#",
+    url: "https://issuu.com/poresto/docs/poresto_merida_impreso_08julio2023/16p",
   },
   {
     logo: "/home/Medios-4.webp",
     description: "\"Innovación, idiomas e inteligencia artificial: la fórmula del futuro\"",
-    url: "#",
+    url: "https://www.facebook.com/watch/?ref=search&v=794351399418333&external_log_id=06a0d520-fa07-4fbf-9b74-5240247e696b&q=tv%20azteca%20yucatan%20tecnologico%20de%20software",
   },
   {
     logo: "/home/Medios-5.webp",
     description: "\"Triple titulación que abre puertas en el mercado tecnológico global\"",
-    url: "#",
+    url: "https://www.facebook.com/formulaenlosnegocios/videos/968965048353380",
   },
   {
     logo: "/home/Medios-6.webp",
     description: "\"La institución que prepara líderes tecnológicos para la transformación digital\"",
-    url: "#",
+    url: "https://yucatan.quadratin.com.mx/economia/instalan-en-merida-el-primer-laboratorio-de-innovacion-de-software-libre/",
   },
   {
     logo: "/home/Medios-7.webp",
     description: "\"Aprender haciendo: el modelo educativo que está cambiando las reglas\"",
-    url: "#",
+    url: "https://www.facebook.com/watch/live/?ref=watch_permalink&v=1246780352642390",
   },
   {
     logo: "/home/Medios-8.webp",
     description: "\"IA transversal en cada materia: así se forma al ingeniero del mañana\"",
-    url: "#",
+    url: "https://notirasa.com/noticia/instalan-el-primer-open-source-innovation-lab-en-yucatan/41732",
   },
   {
     logo: "/home/Medios-9.webp",
     description: "\"Una generación lista para liderar la revolución tecnológica de Latinoamérica\"",
-    url: "#",
+    url: "https://www.youtube.com/watch?v=RAXCkpAnuRA",
   },
 ];
 
@@ -129,7 +129,7 @@ export default function Medios() {
         </div>
 
         {/* Right: clip-path card — desktop */}
-        <div className="relative hidden md:block flex-1 min-w-[360px] max-w-[650px] h-[480px] lg:h-[520px]" ref={stageRef}>
+        <div className="relative hidden md:block flex-1 min-w-[360px] max-w-[650px] h-[340px] lg:h-[360px]" ref={stageRef}>
 
           {/* Blue gradient fill — clip-path applied via JS */}
           <div
@@ -137,16 +137,20 @@ export default function Medios() {
             className="absolute inset-0 flex flex-col items-center justify-center gap-6 px-14 py-12 text-center"
             style={{ background: "linear-gradient(135deg, #00aeea 0%, #014a7a 60%, #01072a 100%)" }}
           >
-            <img
-              src={slide.logo}
-              alt="Medio de comunicación"
-              className="h-14 w-auto object-contain brightness-0 invert"
-            />
+            <div className="h-14 w-[180px] flex items-center justify-center">
+              <img
+                src={slide.logo}
+                alt="Medio de comunicación"
+                className="max-h-full max-w-full object-contain brightness-0 invert"
+              />
+            </div>
             <p className="text-white text-lg leading-relaxed max-w-[360px]">
               {slide.description}
             </p>
             <a
               href={slide.url}
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex items-center gap-2 bg-white text-[#00aeea] font-semibold text-base px-6 py-3 rounded-full hover:bg-[#f0f9ff] transition-colors"
             >
               Ver entrevista
@@ -194,14 +198,18 @@ export default function Medios() {
             className="w-full rounded-[32px] flex flex-col items-center justify-center gap-5 px-8 py-10 text-center"
             style={{ background: "linear-gradient(135deg, #00aeea 0%, #014a7a 60%, #01072a 100%)", minHeight: 320 }}
           >
-            <img
-              src={slide.logo}
-              alt="Medio de comunicación"
-              className="h-12 w-auto object-contain brightness-0 invert"
-            />
+            <div className="h-12 w-[140px] flex items-center justify-center">
+              <img
+                src={slide.logo}
+                alt="Medio de comunicación"
+                className="max-h-full max-w-full object-contain brightness-0 invert"
+              />
+            </div>
             <p className="text-white text-base leading-relaxed">{slide.description}</p>
             <a
               href={slide.url}
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex items-center gap-2 bg-white text-[#00aeea] font-semibold text-sm px-5 py-3 rounded-full"
             >
               Ver entrevista

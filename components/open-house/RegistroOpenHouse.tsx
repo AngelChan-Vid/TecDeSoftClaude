@@ -4,6 +4,9 @@ import { useState } from "react";
 import FadeIn from "@/components/ui/FadeIn";
 import CountdownOpenHouse from "./CountdownOpenHouse";
 import { EVENT } from "./eventConfig";
+import { submitHubspotForm } from "@/lib/hubspot";
+
+const OPEN_HOUSE_FORM_ID = "d520d19d-f54e-4178-a9ee-dde87176b744";
 
 const programas = [
   "Desarrollo de Software y Negocios Digitales",
@@ -31,30 +34,18 @@ export default function RegistroOpenHouse() {
     e.preventDefault();
     setStatus("loading");
 
-    const portalId = "23547754";
-    const formId = "d520d19d-f54e-4178-a9ee-dde87176b744";
-
-    const payload = {
-      fields: [
-        { name: "firstname", value: form.nombre },
-        { name: "lastname", value: form.apellidos },
-        { name: "phone", value: form.telefono },
-        { name: "email", value: form.email },
-        { name: "carrera_de_interes", value: form.programa },
-      ],
-      context: { pageUri: window.location.href, pageName: document.title },
-    };
-
     try {
-      const res = await fetch(
-        `https://api.hsforms.com/submissions/v3/integration/submit/${portalId}/${formId}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        }
+      const ok = await submitHubspotForm(
+        [
+          { name: "firstname", value: form.nombre },
+          { name: "lastname", value: form.apellidos },
+          { name: "phone", value: form.telefono },
+          { name: "email", value: form.email },
+          { name: "carrera_de_interes", value: form.programa },
+        ],
+        OPEN_HOUSE_FORM_ID
       );
-      if (res.ok) {
+      if (ok) {
         setStatus("success");
         setForm({ nombre: "", apellidos: "", telefono: "", email: "", programa: "" });
       } else {

@@ -2,7 +2,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import HeroAdmisiones from "@/components/admisiones/HeroAdmisiones";
 import ProcesoAdmision from "@/components/admisiones/ProcesoAdmision";
-import BecasCTAAdmisiones from "@/components/admisiones/BecasCTAAdmisiones";
+import Becas from "@/components/home/Becas";
 import ContactoCTAAdmisiones from "@/components/admisiones/ContactoCTAAdmisiones";
 
 export const metadata = {
@@ -17,7 +17,7 @@ export default function AdmisionesPage() {
       <Header />
       <HeroAdmisiones />
       <ProcesoAdmision />
-      <BecasCTAAdmisiones />
+      <Becas />
       <ContactoCTAAdmisiones />
       <Footer />
     </main>

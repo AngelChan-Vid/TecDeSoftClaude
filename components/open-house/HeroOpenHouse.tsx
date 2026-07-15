@@ -73,7 +73,7 @@ export default function HeroOpenHouse() {
   );
 
   return (
-    <section className="pt-[130px] px-6 pb-8">
+    <section className="pt-12 px-6 pb-8">
       <div className="max-w-[1320px] mx-auto">
 
         {/* Desktop / Tablet */}
@@ -113,12 +113,6 @@ export default function HeroOpenHouse() {
               >
                 Inscribirse al evento
               </a>
-              <a
-                href="/#oferta"
-                className="flex items-center justify-center border-2 border-[#033568] text-[#033568] bg-transparent rounded-full px-5 h-12 text-base font-semibold hover:bg-[#033568]/5 transition-colors whitespace-nowrap"
-              >
-                Conoce nuestra oferta educativa
-              </a>
             </div>
           </div>
 
@@ -154,12 +148,6 @@ export default function HeroOpenHouse() {
                 className="flex items-center justify-center bg-[#00aeea] text-white rounded-full px-6 h-12 text-base font-semibold hover:bg-[#009fd4] transition-colors"
               >
                 Inscribirse al evento
-              </a>
-              <a
-                href="/#oferta"
-                className="flex items-center justify-center border-2 border-[#033568] text-[#033568] bg-transparent rounded-full px-6 h-12 text-base font-semibold hover:bg-[#033568]/5 transition-colors"
-              >
-                Conoce nuestra oferta educativa
               </a>
             </div>
           </div>

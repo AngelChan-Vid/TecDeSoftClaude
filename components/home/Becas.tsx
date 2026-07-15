@@ -95,7 +95,7 @@ export default function Becas() {
           {/* Button — bottom-right */}
           <div ref={btnRef} className="absolute bottom-0 right-0 z-10 w-fit bg-[#eeeeee] rounded-tl-[40px] p-5">
             <a
-              href="#contacto"
+              href="/becas-y-costos"
               className="flex items-center gap-2 bg-[#00aeea] text-white font-semibold text-base px-6 py-3 rounded-full hover:bg-[#0099d0] transition-colors whitespace-nowrap"
             >
               Más información sobre las becas
@@ -125,7 +125,7 @@ export default function Becas() {
             <p className="mt-3 text-[28px] font-black text-[#01072a] leading-tight">
               #ElFuturoQueSueñas
             </p>
-            <a href="#contacto" className="mt-6 inline-flex items-center gap-2 bg-[#00aeea] text-white font-semibold text-base px-6 py-3 rounded-full hover:bg-[#0099d0] transition-colors">
+            <a href="/becas-y-costos" className="mt-6 inline-flex items-center gap-2 bg-[#00aeea] text-white font-semibold text-base px-6 py-3 rounded-full hover:bg-[#0099d0] transition-colors">
               Más información sobre las becas
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M5.83334 14.1667L14.1667 5.83334M14.1667 5.83334H7.5M14.1667 5.83334V12.5" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />

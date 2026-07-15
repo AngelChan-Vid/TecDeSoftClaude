@@ -3,7 +3,7 @@ import Link from "next/link";
 const nav = [
   { label: "Nosotros", href: "/el-tecnologico" },
   { label: "Oferta Educativa", href: "/#oferta" },
-  { label: "Becas", href: "/becas" },
+  { label: "Becas", href: "/becas-y-costos" },
   { label: "Contáctanos", href: "/contacto" },
 ];
 

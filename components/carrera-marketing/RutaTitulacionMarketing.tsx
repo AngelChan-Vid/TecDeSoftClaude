@@ -1,88 +1,100 @@
-import FadeIn from "@/components/ui/FadeIn";
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 
 const steps = [
   {
-    paso: "Paso 1",
-    tituloDestacado: "Técnico Superior Universitario",
-    tituloResto: "en Creación de Contenidos y Campañas Digitales",
-    duracion: [{ text: "2 años", strong: true }],
+    number: "01",
+    duration: "2 años",
+    title: "TSU en Creación de Contenidos y Campañas Digitales",
+    description: "Empiezas a trabajar en proyectos reales y construyes portafolio.",
   },
   {
-    paso: "Paso 2",
-    tituloDestacado: "Licenciatura",
-    tituloResto: "en Marketing Digital, Comunicación y Diseño",
-    duracion: [
-      { text: "TSU (2 años) +", accent: true },
-      { text: "1 año, 4 meses", strong: true },
-    ],
+    number: "02",
+    duration: "+1 año y 4 meses",
+    title: "Licenciatura en Marketing Digital, Comunicación y Diseño",
+    description: "Desarrollas visión estratégica y profesional.",
   },
   {
-    paso: "Paso 3",
-    tituloDestacado: "Especialidad",
-    tituloResto: "en Pensamiento y Diseño Creativo para Negocios Digitales",
-    duracion: [
-      { text: "Licenciatura (3 años, 4 meses) +", accent: true },
-      { text: "1 año, 4 meses", strong: true },
-    ],
+    number: "03",
+    duration: "+1 año",
+    title: "Especialidad en Pensamiento y Diseño Creativo para Negocios Digitales",
+    description: "Te especializas en creatividad aplicada a negocio.",
   },
 ];
 
 export default function RutaTitulacionMarketing() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) { setVisible(true); observer.disconnect(); } },
+      { threshold: 0.2 }
+    );
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="py-[100px] px-6 flex flex-col justify-center">
-      <FadeIn>
-        <div className="max-w-[1320px] mx-auto flex flex-col gap-12">
-          <div className="flex flex-col gap-2 items-center text-center">
-            <span className="text-[#00aeea] font-semibold text-lg">Duración 4 años, 4 meses</span>
-            <h2 className="text-[clamp(24px,3vw,36px)] font-black leading-tight text-[#01072a]">
-              Carrera 3 en 1: Marketing Digital, Comunicación y Diseño
-            </h2>
-          </div>
-
-          <div className="flex flex-col lg:flex-row items-stretch gap-4">
-            {steps.map((step, i) => (
-              <div key={step.paso} className="flex flex-col lg:flex-row items-center flex-1 gap-4">
-                <div className="w-full flex flex-col rounded-[24px] overflow-hidden bg-[#01072a]">
-                  <div className="relative h-[160px] w-full bg-gradient-to-br from-[#033568] via-[#01072a] to-[#01072a] flex items-center justify-center">
-                    <span className="text-white/20 text-sm">imagen</span>
-                    <span className="absolute top-4 left-4 bg-[#ffc000] text-[#212121] text-sm font-bold px-4 py-1.5 rounded-full">
-                      {step.paso}
-                    </span>
-                  </div>
-                  <div className="flex flex-col gap-4 p-6">
-                    <div className="flex flex-col gap-0.5">
-                      <span className="text-[#ffc000] font-bold text-lg leading-snug">{step.tituloDestacado}</span>
-                      <span className="text-white font-bold text-lg leading-snug">{step.tituloResto}</span>
-                    </div>
-                    <div className="flex flex-col gap-1">
-                      <span className="text-white/50 text-xs font-semibold tracking-widest uppercase">Duración:</span>
-                      {step.duracion.map((d, j) => (
-                        <span
-                          key={j}
-                          className={`text-lg leading-snug ${
-                            d.accent ? "text-[#ffc000] font-bold" : d.strong ? "text-white font-bold" : "text-white/70"
-                          }`}
-                        >
-                          {d.text}
-                        </span>
-                      ))}
-                    </div>
-                    <span className="text-white/40 text-xs">RVOE en Trámite</span>
-                  </div>
-                </div>
-
-                {i < steps.length - 1 && (
-                  <span className="hidden lg:flex text-[#00aeea] shrink-0" aria-hidden>
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-                      <path d="M6 5l6 7-6 7M12 5l6 7-6 7" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </span>
-                )}
-              </div>
-            ))}
-          </div>
+    <section
+      ref={sectionRef}
+      className="relative min-h-screen py-20 px-6 flex flex-col justify-center overflow-hidden ruta-bg"
+    >
+      <div className="relative z-10 flex flex-col items-center">
+        <div
+          className="max-w-[874px] mx-auto text-center flex flex-col gap-5 mb-16 transition-all duration-700"
+          style={{ opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(24px)" }}
+        >
+          <h2 className="text-[clamp(36px,5vw,64px)] font-black leading-[1.1] text-white">
+            Tu ruta de titulación
+          </h2>
+          <p className="text-[18px] text-white/70 leading-relaxed">
+            En 4 años y 4 meses cumplidos completas una trayectoria académica progresiva y estratégica
+          </p>
         </div>
-      </FadeIn>
+
+        <div className="max-w-[1320px] w-full flex flex-col lg:flex-row items-stretch gap-5">
+          {steps.map((step, i) => (
+            <div key={step.number} className="flex flex-col lg:flex-row items-stretch flex-1">
+              <div
+                className="flex-1 flex flex-col gap-5 rounded-[20px] p-6 transition-all duration-700"
+                style={{
+                  background: "rgba(255,255,255,0.06)",
+                  border: "1px solid rgba(0,174,234,0.2)",
+                  backdropFilter: "blur(8px)",
+                  opacity: visible ? 1 : 0,
+                  transform: visible ? "translateY(0)" : "translateY(32px)",
+                  transitionDelay: visible ? `${i * 150}ms` : "0ms",
+                }}
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-full bg-[#00aeea] flex items-center justify-center shrink-0">
+                    <span className="text-white font-black text-[18px] leading-none">{step.number}</span>
+                  </div>
+                  <span className="text-[#00aeea] font-black text-[20px] leading-tight">{step.duration}</span>
+                </div>
+                <p className="text-white font-bold text-[22px] leading-snug">{step.title}</p>
+                <p className="text-white/70 text-[17px] leading-relaxed">{step.description}</p>
+              </div>
+
+              {i < steps.length - 1 && (
+                <div
+                  className="hidden lg:flex items-center justify-center px-2 transition-all duration-700"
+                  style={{
+                    opacity: visible ? 1 : 0,
+                    transitionDelay: visible ? `${i * 150 + 100}ms` : "0ms",
+                  }}
+                >
+                  <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                    <path d="M6 14h16M16 8l6 6-6 6" stroke="#00aeea" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

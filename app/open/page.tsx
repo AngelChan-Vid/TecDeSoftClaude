@@ -1,8 +1,7 @@
-import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import HeroOpenHouse from "@/components/open-house/HeroOpenHouse";
 import DetallesEventoOpenHouse from "@/components/open-house/DetallesEventoOpenHouse";
-import BecasCTAOpenHouse from "@/components/open-house/BecasCTAOpenHouse";
+import Becas from "@/components/home/Becas";
 import TestimoniosOpenHouse from "@/components/open-house/TestimoniosOpenHouse";
 import Medios from "@/components/home/Medios";
 import Aliados from "@/components/home/Aliados";
@@ -18,10 +17,9 @@ export const metadata = {
 export default function OpenHousePage() {
   return (
     <main className="bg-[#eeeeee] min-h-screen">
-      <Header />
       <HeroOpenHouse />
       <DetallesEventoOpenHouse />
-      <BecasCTAOpenHouse />
+      <Becas />
       <TestimoniosOpenHouse />
       <Medios />
       <Aliados />

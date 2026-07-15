@@ -8,7 +8,7 @@ import QuoteTec from "@/components/el-tecnologico/QuoteTec";
 import MisionVisionValores from "@/components/el-tecnologico/MisionVisionValores";
 import Aliados from "@/components/home/Aliados";
 import EquipoTec from "@/components/el-tecnologico/EquipoTec";
-import FormTec from "@/components/el-tecnologico/FormTec";
+import ContactForm from "@/components/home/ContactForm";
 
 export const metadata = {
   title: "El Tecnológico | Tecnológico de Software",
@@ -28,7 +28,7 @@ export default function ElTecnologicoPage() {
       <MisionVisionValores />
       <Aliados />
       <EquipoTec />
-      <FormTec />
+      <ContactForm />
 
       <Footer />
     </main>

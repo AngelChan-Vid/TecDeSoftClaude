@@ -3,6 +3,7 @@
 import Header from "@/components/layout/Header";
 import ContactInfoCard from "@/components/ui/ContactInfoCard";
 import { useState } from "react";
+import { submitHubspotForm } from "@/lib/hubspot";
 
 const programas = [
   "Desarrollo de Software y Negocios Digitales",
@@ -38,31 +39,16 @@ export default function ContactoPage() {
     e.preventDefault();
     setStatus("loading");
 
-    const portalId = "23547754";
-    const formId = "16cf9c42-c6cd-4bc0-a070-06ae989a7202";
-
-    const payload = {
-      fields: [
+    try {
+      const ok = await submitHubspotForm([
         { name: "firstname", value: form.nombre },
         { name: "lastname", value: form.apellidos },
         { name: "phone", value: form.telefono },
         { name: "email", value: form.email },
         { name: "carrera_de_interes", value: form.programa },
         { name: "que_ano_de_preparatoria_estas_cursando_", value: form.anio_prepa },
-      ],
-      context: { pageUri: window.location.href, pageName: document.title },
-    };
-
-    try {
-      const res = await fetch(
-        `https://api.hsforms.com/submissions/v3/integration/submit/${portalId}/${formId}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        }
-      );
-      if (res.ok) {
+      ]);
+      if (ok) {
         setStatus("success");
         setForm({ nombre: "", apellidos: "", telefono: "", email: "", programa: "", anio_prepa: "" });
       } else {
