@@ -1,0 +1,28 @@
+{
+	"folders": [
+		{
+			"path": ".next"
+		},
+		{
+			"path": "node_modules"
+		},
+		{
+			"path": "public"
+		},
+		{
+			"path": "components"
+		},
+		{
+			"path": "docs"
+		},
+		{
+			"path": "hooks"
+		},
+		{
+			"path": "lib"
+		},
+		{
+			"path": "app"
+		}
+	]
+}
