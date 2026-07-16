@@ -39,10 +39,17 @@ npm run deploy     # build OpenNext + deploy a Cloudflare Workers
 | `/carrera-marketing` | `app/carrera-marketing/page.tsx` | Carrera Marketing Digital |
 | `/el-tecnologico` | `app/el-tecnologico/page.tsx` | Página institucional |
 | `/admisiones` | `app/admisiones/page.tsx` | Proceso de admisión |
-| `/becas` | `app/becas/page.tsx` | Becas y costos |
+| `/becas-y-costos` | `app/becas-y-costos/page.tsx` | Becas y costos |
+| `/carreras` | `app/carreras/page.tsx` | Oferta educativa (placeholder) |
+| `/nosotros` | `app/nosotros/page.tsx` | Institucional (placeholder) |
+| `/noticias` | `app/noticias/page.tsx` | Blog de noticias (placeholder) |
+| `/eventos` | `app/eventos/page.tsx` | Listado de eventos del Tec (placeholder) |
 | `/contacto` | `app/contacto/page.tsx` | Formulario de contacto |
 | `/aviso-de-privacidad` | `app/aviso-de-privacidad/page.tsx` | Aviso legal (no indexada) |
 | `/aviso-de-privacidad-estudiantil` | `app/aviso-de-privacidad-estudiantil/page.tsx` | Aviso legal estudiantil (no indexada) |
+| `/carrera-desarrollo-landing` | `app/carrera-desarrollo-landing/page.tsx` | Landing de campaña — Desarrollo (no indexada) |
+| `/carrera-marketing-landing` | `app/carrera-marketing-landing/page.tsx` | Landing de campaña — Marketing (no indexada) |
+| `/open` | `app/open/page.tsx` | Landing Open House (no indexada) |
 
 ---
 
@@ -59,24 +66,44 @@ components/
 │   ├── ColorBends.tsx      # Fondo animado con Three.js (blob de colores)
 │   ├── ContactInfoCard.tsx # Tarjeta de info de contacto (reutilizable)
 │   ├── FloatingMenu.tsx    # Botón flotante de WhatsApp/contacto
+│   ├── Modal.tsx           # Modal genérico
 │   ├── button.tsx          # Componente base de botón
 │   └── carousel.tsx        # Carrusel genérico
+├── shared/                 # Secciones/bloques reutilizables entre carreras y landings
+│   ├── CTACarrera.tsx
+│   ├── ContactoCarrera.tsx
+│   ├── ContactoInfoForm.tsx
+│   ├── DescargaPlanModal.tsx
+│   ├── Duracion.tsx
+│   ├── FichaTecnica.tsx
+│   ├── MercadoLaboral.tsx
+│   ├── PorQueCarrera.tsx
+│   ├── QueAprendes.tsx
+│   ├── QuoteCarrera.tsx
+│   ├── Testimoniales.tsx
+│   ├── Testimonios.tsx      # Carrusel de testimonios genérico (recibe data como prop)
+│   ├── TestimonioCard.tsx
+│   ├── TestimoniosHeader.tsx
+│   └── VidaTec.tsx
 ├── home/                   # Secciones exclusivas de la home
 │   ├── Hero.tsx
 │   ├── WhyUs.tsx
 │   ├── Carreras.tsx
-│   ├── Becas.tsx
+│   ├── Becas.tsx           # Reutilizado también en /admisiones y /open
 │   ├── Quote.tsx
-│   ├── Aliados.tsx
-│   ├── Medios.tsx
-│   ├── ContactForm.tsx
+│   ├── Aliados.tsx         # Reutilizado también en /open
+│   ├── Medios.tsx          # Reutilizado también en /open
+│   ├── ContactForm.tsx     # Reutilizado también en landings de campaña
 │   └── DeformedStage.tsx   # Fondo 3D del hero
-├── carrera-desarrollo/     # Secciones de la carrera de Desarrollo
-├── carrera-marketing/      # Secciones de la carrera de Marketing
+├── carrera-desarrollo/     # Secciones de la carrera de Desarrollo (incluye variantes *Landing.tsx y testimoniosData.ts)
+├── carrera-marketing/      # Secciones de la carrera de Marketing (incluye variantes *Landing.tsx y testimoniosData.ts)
 ├── el-tecnologico/         # Secciones de la página institucional
 ├── admisiones/             # Secciones de admisiones
-└── becas/                  # Secciones de becas
+├── becas/                  # Secciones de becas y costos
+└── open-house/             # Secciones de la landing de Open House (incluye eventConfig.ts y testimoniosData.ts)
 ```
+
+**Testimonios:** el patrón compartido es `components/shared/Testimonios.tsx` + `TestimonioCard.tsx` + `TestimoniosHeader.tsx`, alimentado por un archivo `testimoniosData.ts` propio de cada sección (`carrera-desarrollo/`, `carrera-marketing/`, `open-house/`). No crear carruseles de testimonios nuevos — reutilizar este patrón y solo agregar el `testimoniosData.ts` correspondiente.
 
 **Patrón de página:** cada `app/[ruta]/page.tsx` importa `Header`, sus componentes de sección en orden vertical, y `Footer`. Los componentes de sección viven en `components/[ruta]/`.
 

@@ -37,8 +37,12 @@ export default function DetallesEventoOpenHouse() {
         <div className="max-w-[1320px] mx-auto flex flex-col lg:flex-row items-stretch gap-10">
 
           {/* Left — image */}
-          <div className="lg:flex-1 rounded-[32px] overflow-hidden min-h-[320px] lg:min-h-[420px] bg-[#01072a] flex items-center justify-center">
-            <span className="text-white/20 text-sm">imagen</span>
+          <div className="lg:w-[55%] rounded-[32px] overflow-hidden min-h-[320px] lg:min-h-[420px] bg-[#01072a]">
+            <img
+              src="/landings/open-house-base/data-open-house.png"
+              alt="Open House Tecnológico de Software"
+              className="w-full h-full object-cover"
+            />
           </div>
 
           {/* Right — event details */}

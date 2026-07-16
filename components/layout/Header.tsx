@@ -18,21 +18,27 @@ const carreras = [
 ];
 
 const admisionLinks = [
-  { label: "Admisiones", href: "/admisiones", image: "" },
-  { label: "Becas y costos", href: "/becas-y-costos", image: "" },
+  { label: "Admisiones", href: "/admisiones", image: "/admisiones/hero-admisiones.png" },
+  { label: "Becas y costos", href: "/becas-y-costos", image: "/becas/hero-becas.png" },
+];
+
+const noticiasLinks = [
+  { label: "Noticias", href: "/noticias", image: "" },
+  { label: "Eventos", href: "/eventos", image: "" },
 ];
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [ofertaOpen, setOfertaOpen] = useState(false);
   const [admisionOpen, setAdmisionOpen] = useState(false);
+  const [noticiasOpen, setNoticiasOpen] = useState(false);
   const ofertaRef = useRef<HTMLDivElement>(null);
 
   return (
     <header
       className="fixed top-0 left-0 right-0 z-50 flex justify-center px-6 py-5"
       onMouseLeave={(e) => {
-        if ((e.nativeEvent as PointerEvent).pointerType === "mouse") { setOfertaOpen(false); setAdmisionOpen(false); }
+        if ((e.nativeEvent as PointerEvent).pointerType === "mouse") { setOfertaOpen(false); setAdmisionOpen(false); setNoticiasOpen(false); }
       }}
     >
       <nav
@@ -62,10 +68,19 @@ export default function Header() {
             <a href="/el-tecnologico" className="text-white text-base hover:text-[#00aeea] transition-colors whitespace-nowrap">El Tecnológico</a>
             <button
               className="flex items-center gap-1 text-white text-base hover:text-[#00aeea] transition-colors whitespace-nowrap"
-              onMouseEnter={() => { setAdmisionOpen(true); setOfertaOpen(false); }}
+              onMouseEnter={() => { setAdmisionOpen(true); setOfertaOpen(false); setNoticiasOpen(false); }}
             >
               Admisión
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" className={`transition-transform duration-200 ${admisionOpen ? "rotate-180" : ""}`}>
+                <path d="M4 6L8 10L12 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </button>
+            <button
+              className="flex items-center gap-1 text-white text-base hover:text-[#00aeea] transition-colors whitespace-nowrap"
+              onMouseEnter={() => { setNoticiasOpen(true); setOfertaOpen(false); setAdmisionOpen(false); }}
+            >
+              Noticias y eventos
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" className={`transition-transform duration-200 ${noticiasOpen ? "rotate-180" : ""}`}>
                 <path d="M4 6L8 10L12 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
             </button>
@@ -107,6 +122,10 @@ export default function Header() {
               <a href="/el-tecnologico" onClick={() => setMenuOpen(false)} className="text-white text-base hover:text-[#00aeea] transition-colors">El Tecnológico</a>
               <p className="text-white/50 text-sm font-medium">Admisión</p>
               {admisionLinks.map((l) => (
+                <a key={l.label} href={l.href} onClick={() => setMenuOpen(false)} className="text-white text-base hover:text-[#00aeea] transition-colors pl-2">{l.label}</a>
+              ))}
+              <p className="text-white/50 text-sm font-medium">Noticias y eventos</p>
+              {noticiasLinks.map((l) => (
                 <a key={l.label} href={l.href} onClick={() => setMenuOpen(false)} className="text-white text-base hover:text-[#00aeea] transition-colors pl-2">{l.label}</a>
               ))}
               <a href="/contacto" onClick={() => setMenuOpen(false)} className="text-white text-base hover:text-[#00aeea] transition-colors">Contacto</a>
@@ -154,6 +173,30 @@ export default function Header() {
             <div className="flex gap-4">
               {admisionLinks.map((l) => (
                 <a key={l.label} href={l.href} onClick={() => setAdmisionOpen(false)} className="flex-1 flex flex-col gap-3 group">
+                  <div className="w-full aspect-[4/3] rounded-[16px] overflow-hidden">
+                    <img src={l.image} alt={l.label} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
+                  </div>
+                  <span className="text-[#212121] text-sm font-semibold leading-tight group-hover:text-[#00aeea] transition-colors">{l.label}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Noticias y eventos desktop dropdown */}
+      {noticiasOpen && (
+        <div
+          className="hidden md:block absolute top-[76px] left-6 right-6 z-50 pt-5"
+          onMouseLeave={() => setNoticiasOpen(false)}
+        >
+          <div className="max-w-[560px] mx-auto bg-white rounded-[24px] p-6 shadow-[0_24px_80px_-12px_rgba(1,7,42,0.25)]">
+            <div className="mb-5">
+              <span className="text-[#212121] text-lg font-bold">Noticias y eventos</span>
+            </div>
+            <div className="flex gap-4">
+              {noticiasLinks.map((l) => (
+                <a key={l.label} href={l.href} onClick={() => setNoticiasOpen(false)} className="flex-1 flex flex-col gap-3 group">
                   <div className="w-full aspect-[4/3] rounded-[16px] overflow-hidden bg-[#e8e8e8] flex items-center justify-center">
                     <span className="text-[#212121]/30 text-sm">imagen</span>
                   </div>

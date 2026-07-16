@@ -2,7 +2,8 @@ import Footer from "@/components/layout/Footer";
 import HeroMarketing from "@/components/carrera-marketing/HeroMarketingLanding";
 import RutaTitulacionMarketing from "@/components/carrera-marketing/RutaTitulacionMarketingLanding";
 import Duracion from "@/components/shared/Duracion";
-import TestimoniosCarouselMarketing from "@/components/carrera-marketing/TestimoniosCarouselMarketing";
+import Testimonios from "@/components/shared/Testimonios";
+import { testimoniosMarketing } from "@/components/carrera-marketing/testimoniosData";
 import Aliados from "@/components/home/Aliados";
 import Becas from "@/components/home/Becas";
 import ContactForm from "@/components/home/ContactForm";
@@ -20,7 +21,7 @@ export default function CarreraMarketingLandingPage() {
       <HeroMarketing />
       <RutaTitulacionMarketing />
       <Duracion />
-      <TestimoniosCarouselMarketing />
+      <Testimonios testimonios={testimoniosMarketing} />
       <Aliados />
       <Becas />
       <ContactForm />

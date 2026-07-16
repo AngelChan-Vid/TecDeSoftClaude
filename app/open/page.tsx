@@ -2,7 +2,8 @@ import Footer from "@/components/layout/Footer";
 import HeroOpenHouse from "@/components/open-house/HeroOpenHouse";
 import DetallesEventoOpenHouse from "@/components/open-house/DetallesEventoOpenHouse";
 import Becas from "@/components/home/Becas";
-import TestimoniosOpenHouse from "@/components/open-house/TestimoniosOpenHouse";
+import Testimonios from "@/components/shared/Testimonios";
+import { testimoniosOpenHouse } from "@/components/open-house/testimoniosData";
 import Medios from "@/components/home/Medios";
 import Aliados from "@/components/home/Aliados";
 import RegistroOpenHouse from "@/components/open-house/RegistroOpenHouse";
@@ -20,7 +21,7 @@ export default function OpenHousePage() {
       <HeroOpenHouse />
       <DetallesEventoOpenHouse />
       <Becas />
-      <TestimoniosOpenHouse />
+      <Testimonios testimonios={testimoniosOpenHouse} />
       <Medios />
       <Aliados />
       <RegistroOpenHouse />
