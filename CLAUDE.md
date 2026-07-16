@@ -37,6 +37,7 @@ npm run deploy     # build OpenNext + deploy a Cloudflare Workers
 | `/` | `app/page.tsx` | Home principal |
 | `/carrera-desarrollo` | `app/carrera-desarrollo/page.tsx` | Carrera Desarrollo de Software |
 | `/carrera-marketing` | `app/carrera-marketing/page.tsx` | Carrera Marketing Digital |
+| `/educacion-continua` | `app/educacion-continua/page.tsx` | Cursos y diplomados de educación continua |
 | `/el-tecnologico` | `app/el-tecnologico/page.tsx` | Página institucional |
 | `/admisiones` | `app/admisiones/page.tsx` | Proceso de admisión |
 | `/becas-y-costos` | `app/becas-y-costos/page.tsx` | Becas y costos |

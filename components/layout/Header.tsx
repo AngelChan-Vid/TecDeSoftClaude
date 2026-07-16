@@ -15,6 +15,11 @@ const carreras = [
     image: "/home/carreras2.png",
     href: "/carrera-marketing",
   },
+  {
+    title: "Educación continua",
+    image: "",
+    href: "/educacion-continua",
+  },
 ];
 
 const admisionLinks = [
@@ -149,8 +154,12 @@ export default function Header() {
             <div className="flex gap-4">
               {carreras.map((c) => (
                 <a key={c.title} href={c.href} onClick={() => setOfertaOpen(false)} className="flex-1 flex flex-col gap-3 group">
-                  <div className="w-full aspect-[4/3] rounded-[16px] overflow-hidden">
-                    <img src={c.image} alt={c.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
+                  <div className="w-full aspect-[4/3] rounded-[16px] overflow-hidden bg-[#e8e8e8] flex items-center justify-center">
+                    {c.image ? (
+                      <img src={c.image} alt={c.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
+                    ) : (
+                      <span className="text-[#212121]/30 text-sm">imagen</span>
+                    )}
                   </div>
                   <span className="text-[#212121] text-sm font-semibold leading-tight group-hover:text-[#00aeea] transition-colors">{c.title}</span>
                 </a>
