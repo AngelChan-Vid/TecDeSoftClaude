@@ -8,21 +8,21 @@ const semanas = [
     titulo: "Programación Creativa con Scratch",
     descripcion:
       "Los participantes aprenderán lógica de programación creando personajes, historias interactivas, animaciones y videojuegos sencillos mediante bloques visuales.",
-    image: `${basePath}/semana-1.png`,
+    image: `${basePath}/semana-1.webp`,
   },
   {
     chip: "Semana 2",
     titulo: "Primeros pasos con Robots",
     descripcion:
       "Conocerán la programación por texto de forma lúdica, resolviendo mini retos, creando respuestas interactivas y pequeños programas.",
-    image: `${basePath}/semana-2.png`,
+    image: `${basePath}/semana-2.webp`,
   },
   {
     chip: "Semana 3",
     titulo: "Robótica y misiones con Nética",
     descripcion:
       "Aplicarán la lógica aprendida para programar robots, resolver laberintos, usar sensores y completar misiones colaborativas por equipos.",
-    image: `${basePath}/semana-3.png`,
+    image: `${basePath}/semana-3.webp`,
   },
 ];
 

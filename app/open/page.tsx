@@ -9,10 +9,17 @@ import Aliados from "@/components/home/Aliados";
 import RegistroOpenHouse from "@/components/open-house/RegistroOpenHouse";
 
 export const metadata = {
-  title: "Open House | Tecnológico de Software",
+  title: "Open House",
   description:
     "Acompáñanos a nuestro Open House, conoce el campus, resuelve tus dudas y accede a becas y descuentos exclusivos para asistentes.",
   robots: { index: false, follow: false },
+  openGraph: {
+    images: [{ url: "/landings/open-house-base/hero-open-landing-image.webp", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/landings/open-house-base/hero-open-landing-image.webp"],
+  },
 };
 
 export default function OpenHousePage() {

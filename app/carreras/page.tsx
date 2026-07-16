@@ -1,7 +1,7 @@
 import Header from "@/components/layout/Header";
 
 export const metadata = {
-  title: "Carreras | Tecnológico de Software",
+  title: "Carreras",
   description: "Conoce nuestra oferta educativa: Desarrollo de Software y Marketing Digital.",
 };
 

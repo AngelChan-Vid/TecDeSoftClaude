@@ -3,7 +3,7 @@
 import Header from "@/components/layout/Header";
 import ContactInfoCard from "@/components/ui/ContactInfoCard";
 import { useState } from "react";
-import { submitHubspotForm } from "@/lib/hubspot";
+import { submitHubspotForm, HUBSPOT_FORM_ID_GENERAL } from "@/lib/hubspot";
 
 const programas = [
   "Desarrollo de Software y Negocios Digitales",
@@ -40,14 +40,17 @@ export default function ContactoPage() {
     setStatus("loading");
 
     try {
-      const ok = await submitHubspotForm([
-        { name: "firstname", value: form.nombre },
-        { name: "lastname", value: form.apellidos },
-        { name: "phone", value: form.telefono },
-        { name: "email", value: form.email },
-        { name: "carrera_de_interes", value: form.programa },
-        { name: "que_ano_de_preparatoria_estas_cursando_", value: form.anio_prepa },
-      ]);
+      const ok = await submitHubspotForm(
+        [
+          { name: "firstname", value: form.nombre },
+          { name: "lastname", value: form.apellidos },
+          { name: "phone", value: form.telefono },
+          { name: "email", value: form.email },
+          { name: "carrera_de_interes", value: form.programa },
+          { name: "que_ano_de_preparatoria_estas_cursando_", value: form.anio_prepa },
+        ],
+        HUBSPOT_FORM_ID_GENERAL
+      );
       if (ok) {
         setStatus("success");
         setForm({ nombre: "", apellidos: "", telefono: "", email: "", programa: "", anio_prepa: "" });

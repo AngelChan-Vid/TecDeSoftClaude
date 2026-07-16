@@ -19,11 +19,19 @@ import { ctaTitulo, ctaSubtitulo, quoteTitulo, quoteSubtitulo } from "@/componen
 import FichaTecnica from "@/components/shared/FichaTecnica";
 import { ficha, faqs } from "@/components/carrera-marketing/fichaTecnicaData";
 import ContactoCarrera from "@/components/shared/ContactoCarrera";
+import { HUBSPOT_FORM_ID_MARKETING } from "@/lib/hubspot";
 
 export const metadata = {
-  title: "Marketing Digital, Comunicación y Diseño | Tecnológico de Software",
+  title: "Marketing Digital, Comunicación y Diseño",
   description:
     "Carrera 3 en 1 con enfoque práctico, modelo dual y formación bilingüe. Crea campañas que generen resultados reales desde etapas tempranas.",
+  openGraph: {
+    images: [{ url: "/carrera-marketing/hero-merketing.webp", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/carrera-marketing/hero-merketing.webp"],
+  },
 };
 
 export default function CarreraMarketingPage() {
@@ -57,7 +65,7 @@ export default function CarreraMarketingPage() {
       <Testimoniales row1={row1} row2={row2} />
       <CTACarrera titulo={ctaTitulo} subtitulo={ctaSubtitulo} />
       <FichaTecnica ficha={ficha} faqs={faqs} />
-      <ContactoCarrera formId="9d57ce9c-0211-45cb-93e3-00807b03cdf8" />
+      <ContactoCarrera formId={HUBSPOT_FORM_ID_MARKETING} />
 
       <Footer />
     </main>

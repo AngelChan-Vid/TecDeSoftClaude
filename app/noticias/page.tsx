@@ -1,7 +1,7 @@
 import Header from "@/components/layout/Header";
 
 export const metadata = {
-  title: "Noticias | Tecnológico de Software",
+  title: "Noticias",
   description: "Mantente al día con las últimas noticias del Tecnológico de Software.",
 };
 

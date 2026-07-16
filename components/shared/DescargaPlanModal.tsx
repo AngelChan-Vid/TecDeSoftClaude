@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Modal from "@/components/ui/Modal";
-import { submitHubspotForm } from "@/lib/hubspot";
+import { submitHubspotForm, HUBSPOT_FORM_ID_GENERAL } from "@/lib/hubspot";
 
 const aniosPrepa = [
   "1er año",
@@ -10,8 +10,6 @@ const aniosPrepa = [
   "3er año",
   "Ya terminé la preparatoria",
 ];
-
-const HOME_FORM_ID = "3d83b9e5-dc4f-4340-83c7-f3b81a8e66ce";
 
 const inputClass =
   "h-10 px-3 py-2 border-2 border-[#e0e0e0] rounded-lg bg-[#fafafa] text-[#212121] focus:outline-none focus:border-[#00aeea] transition-colors";
@@ -21,11 +19,13 @@ export default function DescargaPlanModal({
   onClose,
   programa,
   pdfUrl,
+  formId = HUBSPOT_FORM_ID_GENERAL,
 }: {
   open: boolean;
   onClose: () => void;
   programa: string;
   pdfUrl: string;
+  formId?: string;
 }) {
   const [form, setForm] = useState({
     nombre: "",
@@ -58,7 +58,7 @@ export default function DescargaPlanModal({
           { name: "que_ano_de_preparatoria_estas_cursando_", value: form.anio_prepa },
           { name: "indica_cual_es_tu_escuela_de_procedencia", value: form.escuela },
         ],
-        HOME_FORM_ID
+        formId
       );
 
       if (ok) {

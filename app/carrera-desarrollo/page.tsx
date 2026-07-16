@@ -19,11 +19,19 @@ import { ctaTitulo, ctaSubtitulo, quoteTitulo, quoteSubtitulo } from "@/componen
 import FichaTecnica from "@/components/shared/FichaTecnica";
 import { ficha, faqs } from "@/components/carrera-desarrollo/fichaTecnicaData";
 import ContactoCarrera from "@/components/shared/ContactoCarrera";
+import { HUBSPOT_FORM_ID_DESARROLLO } from "@/lib/hubspot";
 
 export const metadata = {
-  title: "Desarrollo de Software y Negocios Digitales | Tecnológico de Software",
+  title: "Desarrollo de Software y Negocios Digitales",
   description:
     "Carrera 3 en 1 con formación bilingüe, modelo dual y experiencia profesional. Intégrate al sector tecnológico desde etapas tempranas.",
+  openGraph: {
+    images: [{ url: "/carrera-desarrollo/hero-software.webp", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/carrera-desarrollo/hero-software.webp"],
+  },
 };
 
 export default function CarreraDesarrolloPage() {
@@ -57,7 +65,7 @@ export default function CarreraDesarrolloPage() {
       <Testimoniales row1={row1} row2={row2} />
       <CTACarrera titulo={ctaTitulo} subtitulo={ctaSubtitulo} />
       <FichaTecnica ficha={ficha} faqs={faqs} />
-      <ContactoCarrera formId="d76ab4f9-b8fd-4cc3-a572-b83f3a09acd0" />
+      <ContactoCarrera formId={HUBSPOT_FORM_ID_DESARROLLO} />
 
       <Footer />
     </main>

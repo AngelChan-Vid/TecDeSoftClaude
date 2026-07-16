@@ -2,22 +2,22 @@ const basePath = "/educacion-continua/courses/2026/tech-kids-bootcamp";
 
 const cards = [
   {
-    img: `${basePath}/summer-tech-card-1.png`,
+    img: `${basePath}/summer-tech-card-1.webp`,
     title: "Niñas y niños curiosos por la tecnología",
     body: "Estudiantes que disfrutan explorar, imaginar, construir, jugar y descubrir cómo funcionan las cosas.",
   },
   {
-    img: `${basePath}/summer-tech-card-2.png`,
+    img: `${basePath}/summer-tech-card-2.webp`,
     title: "Pequeños creadores digitales",
     body: "Participantes interesados en videojuegos, animaciones, historias interactivas, personajes y proyectos visuales.",
   },
   {
-    img: `${basePath}/summer-tech-card-3.png`,
+    img: `${basePath}/summer-tech-card-3.webp`,
     title: "Futuros programadores",
     body: "Niñas, niños y preadolescentes que quieren aprender a programar desde cero mediante actividades prácticas y fáciles de entender.",
   },
   {
-    img: `${basePath}/summer-tech-card-4.png`,
+    img: `${basePath}/summer-tech-card-4.webp`,
     title: "Fans de los robots y los retos",
     body: "Estudiantes que disfrutan resolver misiones, trabajar en equipo y ver cómo sus instrucciones hacen que un robot se mueva en el mundo real.",
   },

@@ -2,6 +2,7 @@
 
 import { useRef, useEffect, useState } from "react";
 import DescargaPlanModal from "@/components/shared/DescargaPlanModal";
+import { HUBSPOT_FORM_ID_DESARROLLO } from "@/lib/hubspot";
 
 const imgHero = "/carrera-desarrollo/hero-software.webp";
 const R = 40;
@@ -155,6 +156,7 @@ export default function HeroDesarrollo() {
         onClose={() => setPlanModalOpen(false)}
         programa="Desarrollo de Software y Negocios Digitales"
         pdfUrl="/carrera-desarrollo/Desarrollo-de-Software-y-Negocios-Digitales-web.pdf"
+        formId={HUBSPOT_FORM_ID_DESARROLLO}
       />
     </section>
   );

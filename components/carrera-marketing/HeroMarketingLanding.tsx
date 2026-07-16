@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Award, GraduationCap, Star } from "lucide-react";
 import DescargaPlanModal from "@/components/shared/DescargaPlanModal";
+import { HUBSPOT_FORM_ID_MARKETING } from "@/lib/hubspot";
 
 const imgLogo = "/shared/TecdeSoftLogoWhite.svg";
 const imgHero = "/landings/carrera-marketing-landing/hero-marketing-landing-image.webp";
@@ -107,6 +108,7 @@ export default function HeroMarketing() {
         onClose={() => setPlanModalOpen(false)}
         programa="Marketing Digital, Comunicación y Diseño"
         pdfUrl="/carrera-marketing/Marketing-Digital-Comunicación-y-Diseño-web.pdf"
+        formId={HUBSPOT_FORM_ID_MARKETING}
       />
     </section>
   );

@@ -2,6 +2,7 @@
 
 import { useRef, useEffect, useState } from "react";
 import DescargaPlanModal from "@/components/shared/DescargaPlanModal";
+import { HUBSPOT_FORM_ID_MARKETING } from "@/lib/hubspot";
 
 const imgHero = "/carrera-marketing/hero-merketing.webp";
 const R = 40;
@@ -155,6 +156,7 @@ export default function HeroMarketing() {
         onClose={() => setPlanModalOpen(false)}
         programa="Marketing Digital, Comunicación y Diseño"
         pdfUrl="/carrera-marketing/Marketing-Digital-Comunicación-y-Diseño-web.pdf"
+        formId={HUBSPOT_FORM_ID_MARKETING}
       />
     </section>
   );

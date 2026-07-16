@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Award, GraduationCap, Star } from "lucide-react";
 import DescargaPlanModal from "@/components/shared/DescargaPlanModal";
+import { HUBSPOT_FORM_ID_DESARROLLO } from "@/lib/hubspot";
 
 const imgLogo = "/shared/TecdeSoftLogoWhite.svg";
 const imgHero = "/landings/carrera-desarrollo-landing/hero-desarrollo-landing-image.webp";
@@ -111,6 +112,7 @@ export default function HeroDesarrollo() {
         onClose={() => setPlanModalOpen(false)}
         programa="Desarrollo de Software y Negocios Digitales"
         pdfUrl="/carrera-desarrollo/Desarrollo-de-Software-y-Negocios-Digitales-web.pdf"
+        formId={HUBSPOT_FORM_ID_DESARROLLO}
       />
     </section>
   );

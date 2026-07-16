@@ -1,7 +1,7 @@
 import Header from "@/components/layout/Header";
 
 export const metadata = {
-  title: "Nosotros | Tecnológico de Software",
+  title: "Nosotros",
   description: "Conoce la misión, visión y valores del Tecnológico de Software.",
 };
 

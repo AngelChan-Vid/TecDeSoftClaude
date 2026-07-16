@@ -9,10 +9,17 @@ import Becas from "@/components/home/Becas";
 import ContactForm from "@/components/home/ContactForm";
 
 export const metadata = {
-  title: "Desarrollo de Software y Negocios Digitales | Tecnológico de Software",
+  title: "Desarrollo de Software y Negocios Digitales",
   description:
     "Carrera 3 en 1 con formación bilingüe, modelo dual y experiencia profesional. Intégrate al sector tecnológico desde etapas tempranas.",
   robots: { index: false, follow: false },
+  openGraph: {
+    images: [{ url: "/landings/carrera-desarrollo-landing/hero-desarrollo-landing-image.webp", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/landings/carrera-desarrollo-landing/hero-desarrollo-landing-image.webp"],
+  },
 };
 
 export default function CarreraDesarrolloLandingPage() {

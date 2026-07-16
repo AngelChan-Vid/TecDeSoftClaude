@@ -11,9 +11,16 @@ import EquipoTec from "@/components/el-tecnologico/EquipoTec";
 import ContactForm from "@/components/home/ContactForm";
 
 export const metadata = {
-  title: "El Tecnológico | Tecnológico de Software",
+  title: "El Tecnológico",
   description:
     "Conoce nuestra misión, visión, equipo y enfoque educativo. Nos especializamos en Innovación, Tecnología y Negocios Digitales.",
+  openGraph: {
+    images: [{ url: "/el-tecnologico/hero-tecnológico.webp", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/el-tecnologico/hero-tecnológico.webp"],
+  },
 };
 
 export default function ElTecnologicoPage() {
