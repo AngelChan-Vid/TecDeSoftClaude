@@ -19,7 +19,7 @@ export const sectores: TagItem[] = [
   { label: "Organizaciones que desarrollan productos o plataformas digitales", color: "#033568" },
 ];
 
-export const puestosImg = "/carrera-desarrollo/puestos-image.png";
+export const puestosImg = "/carrera-desarrollo/puestos-image.webp";
 export const puestosImgAlt = "Puestos de trabajo en tecnología";
-export const sectoresImg = "/carrera-desarrollo/sectores-image.png";
+export const sectoresImg = "/carrera-desarrollo/sectores-image.webp";
 export const sectoresImgAlt = "Sectores que contratan";

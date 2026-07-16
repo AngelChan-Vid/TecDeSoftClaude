@@ -19,7 +19,7 @@ export const sectores: TagItem[] = [
   { label: "Proyectos propios o emprendimientos", color: "#033568" },
 ];
 
-export const puestosImg = "/carrera-marketing/puestos-image.png";
+export const puestosImg = "/carrera-marketing/puestos-image.webp";
 export const puestosImgAlt = "Puestos de trabajo en marketing";
-export const sectoresImg = "/carrera-marketing/sectores-image.png";
+export const sectoresImg = "/carrera-marketing/sectores-image.webp";
 export const sectoresImgAlt = "Sectores que contratan";

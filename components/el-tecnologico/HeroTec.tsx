@@ -2,7 +2,7 @@
 
 import { useRef, useEffect } from "react";
 
-const imgHero = "/el-tecnologico/hero-tecnológico.png";
+const imgHero = "/el-tecnologico/hero-tecnológico.webp";
 const R = 40;
 
 export default function HeroTec() {

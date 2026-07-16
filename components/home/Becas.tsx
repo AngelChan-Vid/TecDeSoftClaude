@@ -3,7 +3,7 @@
 import { useRef, useEffect } from "react";
 import FadeIn from "@/components/ui/FadeIn";
 
-const imgBecas = "/home/becas.png";
+const imgBecas = "/home/becas.webp";
 const R = 40;
 
 export default function Becas() {

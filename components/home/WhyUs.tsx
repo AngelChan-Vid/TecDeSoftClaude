@@ -36,7 +36,7 @@ const cards = [
       "Combina negocio, emprendimiento e innovación tecnológica para crear soluciones, identificar oportunidades y desarrollar proyectos con impacto real en la industria.",
   },
   {
-    image: "/home/habilidades-personales.png",
+    image: "/home/habilidades-personales.webp",
     title: "Habilidades personales de alto desempeño",
     description:
       "Fortalece habilidades como comunicación, liderazgo y trabajo en equipo, fundamentales para destacar en entornos profesionales y adaptarte a los retos de la industria.",

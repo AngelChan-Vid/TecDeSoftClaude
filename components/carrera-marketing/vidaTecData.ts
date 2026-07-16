@@ -9,4 +9,4 @@ export const features: VidaTecFeature[] = [
   { title: "Aliados empresariales", description: "Cisco, AWS, Accenture, Deloitte y más..." },
 ];
 
-export const imagen = "/carrera-marketing/vida-tec.png";
+export const imagen = "/carrera-marketing/vida-tec.webp";

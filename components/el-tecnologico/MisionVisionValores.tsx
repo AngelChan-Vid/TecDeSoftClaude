@@ -71,7 +71,7 @@ export default function MisionVisionValores() {
             <div className="flex-1 flex flex-col gap-10">
               <div className="w-full rounded-[32px] sm:rounded-[48px] overflow-hidden aspect-[5/3]">
                 <img
-                  src="/el-tecnologico/mision-image.png"
+                  src="/el-tecnologico/mision-image.webp"
                   alt="Nuestra misión"
                   className="w-full h-full object-cover object-center"
                 />
@@ -90,7 +90,7 @@ export default function MisionVisionValores() {
             <div className="flex-1 flex flex-col gap-10">
               <div className="w-full rounded-[32px] sm:rounded-[48px] overflow-hidden aspect-[5/3]">
                 <img
-                  src="/el-tecnologico/vision-image.png"
+                  src="/el-tecnologico/vision-image.webp"
                   alt="Nuestra visión"
                   className="w-full h-full object-cover object-center"
                 />

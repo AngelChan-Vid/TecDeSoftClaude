@@ -7,7 +7,7 @@ const steps = [
     tituloResto: "en Desarrollo e Innovación de Software",
     duracion: [{ text: "2 años", strong: true }],
     rvoe: "RVOE 299, 339",
-    image: "/landings/carrera-desarrollo-landing/ruta-titulacion-landing-paso1.png",
+    image: "/landings/carrera-desarrollo-landing/ruta-titulacion-landing-paso1.webp",
   },
   {
     paso: "Paso 2",
@@ -18,7 +18,7 @@ const steps = [
       { text: "1 año, 4 meses", strong: true },
     ],
     rvoe: "RVOE 340, 341",
-    image: "/landings/carrera-desarrollo-landing/ruta-titulacion-landing-paso2.png",
+    image: "/landings/carrera-desarrollo-landing/ruta-titulacion-landing-paso2.webp",
   },
   {
     paso: "Paso 3",
@@ -29,7 +29,7 @@ const steps = [
       { text: "1 año, 4 meses", strong: true },
     ],
     rvoe: "RVOE 300",
-    image: "/landings/carrera-desarrollo-landing/ruta-titulacion-landing-paso3.png",
+    image: "/landings/carrera-desarrollo-landing/ruta-titulacion-landing-paso3.webp",
   },
 ];
 

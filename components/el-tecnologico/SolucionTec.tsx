@@ -1,16 +1,16 @@
 const cards = [
   {
-    img: "/el-tecnologico/solucion 3.png",
+    img: "/el-tecnologico/solucion 3.webp",
     title: "Modelo dual",
     body: "Aprendes mientras participas en proyectos reales con empresas.",
   },
   {
-    img: "/el-tecnologico/solucion 2.png",
+    img: "/el-tecnologico/solucion 2.webp",
     title: "Formación integral",
     body: "Tecnología + negocios digitales + habilidades profesionales.",
   },
   {
-    img: "/el-tecnologico/solucion 1.png",
+    img: "/el-tecnologico/solucion 1.webp",
     title: "Enfoque global",
     body: "Programas bilingües alineados a la industria internacional.",
   },

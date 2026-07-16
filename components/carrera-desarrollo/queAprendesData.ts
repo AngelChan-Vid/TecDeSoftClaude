@@ -11,5 +11,5 @@ export const materias = [
 export const descripcion =
   "Un programa diseñado para el mercado actual, que combina habilidades técnicas con visión de negocio y trabajo en equipo.";
 
-export const imagen = "/carrera-desarrollo/que-aprendes.png";
+export const imagen = "/carrera-desarrollo/que-aprendes.webp";
 export const imagenAlt = "Plan académico materias";

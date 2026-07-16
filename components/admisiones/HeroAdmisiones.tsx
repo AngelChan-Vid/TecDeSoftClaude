@@ -2,7 +2,7 @@
 
 import { useRef, useEffect } from "react";
 
-const imgHero = "/admisiones/hero-admisiones.png";
+const imgHero = "/admisiones/hero-admisiones.webp";
 const R = 40;
 
 export default function HeroAdmisiones() {

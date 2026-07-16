@@ -1,7 +1,7 @@
 const cards = [
   { img: "/el-tecnologico/1-problem.png", label: "Egresados sin experiencia profesional" },
   { img: "/el-tecnologico/2-problem.png", label: "Programas desactualizados" },
-  { img: "/el-tecnologico/3-problem.png", label: "Desconexión con la industria" },
+  { img: "/el-tecnologico/3-problem.webp", label: "Desconexión con la industria" },
   { img: "/el-tecnologico/4-problem.png", label: "Falta de habilidades prácticas y de negocio" },
 ];
 

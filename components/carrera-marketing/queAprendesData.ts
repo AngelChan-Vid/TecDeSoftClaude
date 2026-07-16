@@ -11,5 +11,5 @@ export const materias = [
 export const descripcion =
   "Un programa diseñado para el mercado actual, que combina creatividad, estrategia y tecnología para generar resultados medibles.";
 
-export const imagen = "/carrera-marketing/que-aprendes.png";
+export const imagen = "/carrera-marketing/que-aprendes.webp";
 export const imagenAlt = "Plan académico marketing";

@@ -7,24 +7,24 @@ const imgLogo = "/shared/TecDeSw_Logo_White.png";
 const carreras = [
   {
     title: "Desarrollo de Software y Negocios Digitales",
-    image: "/home/carreras1.png",
+    image: "/home/carreras1.webp",
     href: "/carrera-desarrollo",
   },
   {
     title: "Marketing Digital, Comunicación y Diseño",
-    image: "/home/carreras2.png",
+    image: "/home/carreras2.webp",
     href: "/carrera-marketing",
   },
   {
     title: "Educación continua",
-    image: "",
+    image: "/educacion-continua/hero-educacion-continua.webp",
     href: "/educacion-continua",
   },
 ];
 
 const admisionLinks = [
-  { label: "Admisiones", href: "/admisiones", image: "/admisiones/hero-admisiones.png" },
-  { label: "Becas y costos", href: "/becas-y-costos", image: "/becas/hero-becas.png" },
+  { label: "Admisiones", href: "/admisiones", image: "/admisiones/hero-admisiones.webp" },
+  { label: "Becas y costos", href: "/becas-y-costos", image: "/becas/hero-becas.webp" },
 ];
 
 const noticiasLinks = [

@@ -52,7 +52,7 @@ export default function CursoCard({ curso }: { curso: Curso }) {
           </button>
 
           <a
-            href="#contacto"
+            href={curso.href ?? "#contacto"}
             className="flex items-center gap-1.5 text-[#212121] font-semibold text-sm hover:text-[#00aeea] transition-colors"
           >
             Más información

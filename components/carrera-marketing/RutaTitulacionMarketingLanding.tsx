@@ -6,7 +6,7 @@ const steps = [
     tituloDestacado: "Técnico Superior Universitario",
     tituloResto: "en Creación de Contenidos y Campañas Digitales",
     duracion: [{ text: "2 años", strong: true }],
-    image: "/landings/carrera-marketing-landing/ruta-titulacion-landing-paso1.png",
+    image: "/landings/carrera-marketing-landing/ruta-titulacion-landing-paso1.webp",
   },
   {
     paso: "Paso 2",
@@ -16,7 +16,7 @@ const steps = [
       { text: "TSU (2 años) +", accent: true },
       { text: "1 año, 4 meses", strong: true },
     ],
-    image: "/landings/carrera-marketing-landing/ruta-titulacion-landing-paso2.png",
+    image: "/landings/carrera-marketing-landing/ruta-titulacion-landing-paso2.webp",
   },
   {
     paso: "Paso 3",
@@ -26,7 +26,7 @@ const steps = [
       { text: "Licenciatura (3 años, 4 meses) +", accent: true },
       { text: "1 año, 4 meses", strong: true },
     ],
-    image: "/landings/carrera-marketing-landing/ruta-titulacion-landing-paso3.png",
+    image: "/landings/carrera-marketing-landing/ruta-titulacion-landing-paso3.webp",
   },
 ];
 

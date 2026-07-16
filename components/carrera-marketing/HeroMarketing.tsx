@@ -3,7 +3,7 @@
 import { useRef, useEffect, useState } from "react";
 import DescargaPlanModal from "@/components/shared/DescargaPlanModal";
 
-const imgHero = "/carrera-marketing/hero-merketing.png";
+const imgHero = "/carrera-marketing/hero-merketing.webp";
 const R = 40;
 
 export default function HeroMarketing() {

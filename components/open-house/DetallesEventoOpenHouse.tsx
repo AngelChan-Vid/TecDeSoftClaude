@@ -39,7 +39,7 @@ export default function DetallesEventoOpenHouse() {
           {/* Left — image */}
           <div className="lg:w-[55%] rounded-[32px] overflow-hidden min-h-[320px] lg:min-h-[420px] bg-[#01072a]">
             <img
-              src="/landings/open-house-base/data-open-house.png"
+              src="/landings/open-house-base/data-open-house.webp"
               alt="Open House Tecnológico de Software"
               className="w-full h-full object-cover"
             />
